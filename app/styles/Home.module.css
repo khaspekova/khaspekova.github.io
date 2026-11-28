@@ -1,69 +1,154 @@
+/* Home page (Figma node 1:25). Desktop frame 1280px, content 1180px */
+.homeContainer {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-family: var(--font-geist);
+  color: var(--text-main);
+}
+
+/* the redesigned home page sits on white (case pages keep the cream background) */
+:global(body):has(.homeContainer) {
+  background-color: var(--white-default);
+}
+
 .homeContainer section {
   scroll-margin-top: 100px;
 }
 
-.boucoup {
-  background: linear-gradient(var(--blue-frost), var(--blue-cornflower));
+/* full-width gradient at the very top of the page, behind the header */
+.gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 476px;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
 }
 
-.linksContainer {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  margin-bottom: 32px;
+.gradient img {
+  position: absolute;
+  top: -322px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(2048px, 100%);
+  height: 798px;
+  object-fit: cover;
+  max-width: none;
 }
 
-.contactText {
-  width: 75%;
-  font-weight: (--font-weight-book);
-}
-
-.links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  font-weight: var(--font-weight-medium);
-}
-
-.link a {
+/* ---- hero ---- */
+.hero {
   display: flex;
-  column-gap: 8px;
+  flex-direction: column;
+  gap: 44px;
+  max-width: 580px;
+  margin-top: 173px;
 }
 
-.link img {
-  margin-top: 6px;
-  height: 18px;
-  width: 18px;
+.logo {
+  width: 235px;
+  height: 100px;
 }
 
-.link p {
-  width: fit-content;
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nameTitle {
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: var(--font-weight-book);
+}
+
+.nameRole {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--gray-main);
+}
+
+.bio {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.divider {
+  margin: 44px 0 17px;
+  border: none;
+  border-top: 1px solid var(--gray-divider);
+}
+
+/* ---- filters ---- */
+/* every tab has the pill padding so the row doesn't jump when switching;
+   5px gap + 2×18px padding = 41px between labels, as in Figma */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.filter {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 40px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--tab-text);
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.filter:hover {
+  background-color: rgba(241, 241, 241, 0.6);
+}
+
+.filter.filterActive {
+  background-color: var(--tab-active-bg);
+}
+
+/* ---- projects ---- */
+.works {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  margin-top: 40px;
+}
+
+/* 50px side margins like the Figma frame (20px come from .root-layout) */
+@media (min-width: 769px) {
+  .homeContainer {
+    width: calc(100% - 60px);
+  }
 }
 
 @media (max-width: 768px) {
-  .linksContainer {
-    grid-template-columns: 1fr 1fr;
+
+  .hero {
+    margin-top: 96px;
+    gap: 32px;
   }
 
-  .contactText {
-    width: 100%;
-    padding-right: 20px;
-  }
-  .links {
-    grid-template-columns: 2fr 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .homeContainer section {
-    margin-bottom: 80px;
+  .divider {
+    margin: 32px 0 16px;
   }
 
-  .linksContainer {
-    grid-template-columns: 1fr;
-    row-gap: 24px;
-    margin-bottom: 24px;
+  .works {
+    margin-top: 40px;
   }
 
-  .links {
-    grid-template-columns: 3fr 1fr;
+  .works {
+    gap: 56px;
   }
 }

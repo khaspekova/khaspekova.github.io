@@ -1,31 +1,54 @@
+/* Pill header (Figma node 5:5355) */
 .nav {
   position: sticky;
   top: 0;
-  background-color: var(--white-background);
   z-index: 999;
-  padding: 25px 40px 30px 40px;
-  border-bottom: 1px solid #ebebeb;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-}
-
-.nav ul {
-  /* padding: 0 20px;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr); */
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  padding-top: 18px;
+  pointer-events: none;
 }
 
-/* .nav ul li {
-  padding-right: 20px;
-} */
-
-.nav.open {
-  border-bottom: none;
+.pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 20px;
+  margin: 0;
+  border: 1px solid rgba(92, 92, 92, 0.3);
+  border-radius: 40px;
+  background-color: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-geist);
+  font-size: 15px;
+  line-height: 23px;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
 }
 
+/* once the page is scrolled the pill floats over images: keep text readable */
+.pill.scrolled {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
 
+.item {
+  color: var(--gray-main);
+  font-weight: var(--font-weight-book);
+  transition: color 0.2s ease;
+}
+
+.item:hover {
+  color: var(--purple-hover);
+}
+
+/* in Figma the active item only changes colour, the weight stays regular */
+.item.active {
+  color: var(--text-main);
+}
+
+/* ---- legacy burger (BurgerButton.tsx still imports these) ---- */
 .burgerIcon {
   width: 18px;
   height: 14px;
@@ -44,7 +67,6 @@
   transform-origin: center;
 }
 
-/* burger - cross animation */
 .burgerIcon.open .burgerLine:nth-child(1) {
   transform: translateY(6px) rotate(45deg);
 }
@@ -58,38 +80,10 @@
   transform: translateY(-6px) rotate(-45deg);
 }
 
-.burger {
-  display: none;
-}
-
-@media (max-width: 1024px) {
-  .nav {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-}
-
-@media (max-width: 768px) {
-  .nav {
-    padding: 20px 16px 22px 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .desktopList {
-    display: none !important;
-  }
-
-  .burger {
-    display: flex;
-    /* bigger tap area */
-    padding: 12px;
-    margin: -12px;
+@media (max-width: 400px) {
+  .pill {
+    gap: 16px;
+    padding: 10px 16px;
+    font-size: 14px;
   }
 }

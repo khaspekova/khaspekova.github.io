@@ -2,21 +2,16 @@
 
 import classes from "@/styles/MainNavigation.module.css";
 
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { useMediaQuery, BREAKPOINTS } from "@/hooks/useMediaQuery";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useScrollContext } from "@/hooks/useScrollContext";
-import BurgerButton from "@/components/navigation/BurgerButton";
-import MobMenu from "@/components/navigation/MobMenu";
-import NavItem from "@/components/navigation/NavItem";
-import { NAV_ITEMS } from "@/content/navigation";
+import { PILL_NAV_ITEMS, PillNavItem } from "@/content/navigation";
 
 export default function MainNavigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const { setActiveSection } = useScrollContext();
+  const { scrollToRef, setActiveSection } = useScrollContext();
   const pathname = usePathname();
-
-  const isMobile = useMediaQuery(BREAKPOINTS.mobile);
+  const router = useRouter();
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -24,51 +19,58 @@ export default function MainNavigation() {
     }
   }, [pathname, setActiveSection]);
 
-  const switchMenu = () => {
-    setIsOpen((curState) => !curState);
+  // give the pill a solid background once it floats over content
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 120);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const path = pathname.replace(/\/$/, "") || "/";
+
+  // "Selected work" scrolls to the projects (going home first if needed),
+  // Experience and Contact are their own pages
+  const goTo = (item: PillNavItem) => {
+    if (item.id !== "works") {
+      router.push(item.href);
+      return;
+    }
+    if (path !== "/") {
+      router.push("/");
+      setTimeout(() => {
+        scrollToRef("works");
+        setActiveSection("works");
+      }, 100);
+    } else {
+      scrollToRef("works");
+      setActiveSection("works");
+    }
   };
 
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+  const isActive = (item: PillNavItem) =>
+    item.id === "works" ? path === "/" : path === item.href;
 
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  // close the mobile menu if the screen becomes wide (rotation / resize)
-  useEffect(() => {
-    if (!isMobile) setIsOpen(false);
-  }, [isMobile]);
-
-  // Desktop list and burger are both rendered; CSS decides which one is visible,
-  // so there is no flash of the wrong menu before JS loads.
   return (
-    <>
-      <nav
-        className={`${classes.nav} ${
-          isOpen ? classes.open : ""
-        } overflowComponent`}
-      >
-        <NavItem {...NAV_ITEMS[0]} onNavigation={() => setIsOpen(false)} />
-
-        <ul className={classes.desktopList}>
-          {NAV_ITEMS.slice(1).map((item) => (
-            <li key={item.id}>
-              <NavItem {...item} />
-            </li>
-          ))}
-        </ul>
-
-        <div className={classes.burger}>
-          <BurgerButton onClick={switchMenu} isOpen={isOpen} />
-        </div>
-      </nav>
-      <MobMenu isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </>
+    <nav className={classes.nav}>
+      <ul className={`${classes.pill} ${isScrolled ? classes.scrolled : ""}`}>
+        {PILL_NAV_ITEMS.map((item) => (
+          <li key={item.id}>
+            <a
+              href={item.href}
+              className={`${classes.item} ${
+                isActive(item) ? classes.active : ""
+              }`}
+              onClick={(e) => {
+                e.preventDefault();
+                goTo(item);
+              }}
+            >
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
