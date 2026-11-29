@@ -5,7 +5,7 @@ export const CONTACT_LINKS = [
   },
   {
     title: "CV",
-    href: "https://drive.google.com/file/d/1xCrJ1rT6Rl-eAWy7KP1PElrhvbm1kmLA/view",
+    href: "https://drive.google.com/file/d/1twkaeIsajDt_5Ss5td0QxnW-crVeCrVW/view?usp=drive_link",
   },
 ];
 
