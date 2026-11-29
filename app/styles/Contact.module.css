@@ -1,0 +1,69 @@
+/* Contact page (Figma node 7:7010). Container, white background and
+   gradient come from Home.module.css */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 580px;
+  margin-top: 173px;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 58px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 18px;
+  line-height: 25px;
+  color: #000;
+}
+
+.link:hover {
+  color: var(--purple-hover);
+}
+
+.email {
+  display: block;
+  width: fit-content;
+  margin-top: 122px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.email img {
+  display: block;
+  width: 641px;
+  max-width: 100%;
+  height: auto;
+}
+
+.email:hover img {
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .intro {
+    margin-top: 96px;
+    gap: 32px;
+  }
+
+  .links {
+    gap: 32px;
+  }
+
+  .email {
+    margin-top: 64px;
+    padding-left: 0;
+  }
+}

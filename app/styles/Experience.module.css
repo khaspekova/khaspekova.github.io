@@ -1,0 +1,119 @@
+/* Experience page (Figma node 7:6779). Container, white background and
+   gradient come from Home.module.css */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 580px;
+  margin-top: 173px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.heading {
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: var(--font-weight-book);
+  color: var(--gray-main);
+}
+
+.divider {
+  /* 23px + the 1px line = 24px, as in Figma */
+  margin: 30px 0 23px;
+  border: none;
+  border-top: 1px solid var(--gray-divider);
+}
+
+/* a list ends 32px above the next divider */
+.list + .divider {
+  margin-top: 32px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 580px;
+}
+
+/* the section title sits 16px above its first entry */
+.list .heading {
+  margin-bottom: -16px;
+}
+
+.talks {
+  gap: 24px;
+}
+
+.talks .heading {
+  margin-bottom: 0;
+}
+
+/* talks: 8px between the title and the description */
+.talks .details {
+  gap: 8px;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 441px);
+  gap: 35px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+/* dates are set in Geist Mono Regular (Figma 7:6987, 7:7123) */
+.period,
+.rolePeriod {
+  font-family: var(--font-geist-mono);
+  font-weight: var(--font-weight-book);
+}
+
+.period {
+  color: var(--gray-main);
+  white-space: nowrap;
+}
+
+.periodWord {
+  font-family: var(--font-geist);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: var(--font-weight-medium);
+}
+
+.place {
+  color: var(--gray-main);
+}
+
+.role {
+  display: flex;
+  gap: 14px;
+}
+
+.rolePeriod {
+  color: var(--gray-main);
+}
+
+.line {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .intro {
+    margin-top: 96px;
+  }
+
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

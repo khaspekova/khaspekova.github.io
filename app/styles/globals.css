@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400&display=swap");
 @import "tailwindcss";
 
 @font-face {
@@ -37,6 +38,13 @@
   --gray-publicity: #7a7a7a;
   --orange-new: #ff7716;
   --white-background: #f7f6f2;
+  --gray-main: #646464;
+  --gray-divider: rgba(153, 162, 179, 0.2);
+  --text-main: #242424;
+  --tab-active-bg: #f1f1f1;
+  --tab-text: #242424;
+  --font-geist: "Geist", Arial, sans-serif;
+  --font-geist-mono: "Geist Mono", monospace;
 
   --font-weight-light: 300;
   --font-weight-book: 400;
@@ -129,15 +137,16 @@
   line-height: 31px;
 }
 
+/* default state: solid violet dot */
 .custom-cursor {
-  background-color: #fff;
+  background-color: #6c47ff;
   height: 24px;
   width: 24px;
   border-radius: 50%;
   position: fixed;
   pointer-events: none;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  mix-blend-mode: difference;
+  mix-blend-mode: normal;
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -158,13 +167,28 @@
   font-size: 5px;
 }
 
+/* over links and buttons: bigger and inverts what's underneath (as before) */
 .custom-cursor.hover {
   transform: scale(2.5);
+  background-color: #fff;
+  mix-blend-mode: difference;
 }
 
+/* with text ("coming soon", "copy"): 72px circle (24px × 3), 12px bigger
+   than the 60px link hover. Font sizes are reduced so the text looks
+   the same size as before (7px and 5px at scale 2.5) */
 .custom-cursor.has-text {
+  transform: scale(3);
   background-color: #000;
   mix-blend-mode: unset;
+}
+
+.custom-cursor.has-text p {
+  font-size: 5.833px;
+}
+
+.custom-cursor.has-text.long-text p {
+  font-size: 4.167px;
 }
 
 .custom-cursor.hidden {

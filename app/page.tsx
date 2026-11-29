@@ -1,19 +1,28 @@
 "use client";
 
-import { useEffect } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import classes from "@/styles/Home.module.css";
 
 import { useScrollContext } from "@/hooks/useScrollContext";
-import { HOME_SECTIONS } from "@/content/home";
-import { CONTACT_LINKS } from "@/content/links";
-import AboutSection from "@/components/About";
+import { HOME_SECTIONS, PROJECT_FILTERS } from "@/content/home";
+import HeroSection from "@/components/HeroSection";
 import HomeItem from "@/components/HomeItem";
-import LogoSection from "@/components/LogoSection";
+
+// About, publications and the big contact block were removed from the home
+// page in the 2026 redesign. Their components (About.tsx, Publicity.tsx,
+// UI/VectorEmail.tsx) are kept in the project and can be added back here.
 
 export default function HomePage() {
   const { sectionsRefs, setActiveSection } = useScrollContext();
+  const [filter, setFilter] =
+    useState<(typeof PROJECT_FILTERS)[number]["id"]>("all");
+
+  // project numbers stay the same (01–05) whichever filter is selected
+  const projects = HOME_SECTIONS.map((item, index) => ({
+    ...item,
+    num: index + 1,
+  })).filter((item) => filter === "all" || item.categories.includes(filter));
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -45,53 +54,45 @@ export default function HomePage() {
 
   return (
     <div className={classes.homeContainer}>
-      <section ref={sectionsRefs.home} className="mb-20 sm:mb-40">
-        <LogoSection />
+      {/* The orange gradient (Figma node 1:25937) is hidden on the home page
+          in Figma; to bring it back, add here:
+          <div className={classes.gradient} aria-hidden="true">
+            <img src="/images/home/gradient_noise.jpg" alt="" />
+          </div> */}
+
+      <section ref={sectionsRefs.home} id="home">
+        <HeroSection />
       </section>
+
+      <hr className={classes.divider} />
+
+      {/* project filters (Figma node 5:5591) */}
+      <div className={classes.filters} role="tablist" aria-label="Filter projects">
+        {PROJECT_FILTERS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={filter === tab.id}
+            className={`${classes.filter} ${
+              filter === tab.id ? classes.filterActive : ""
+            }`}
+            onClick={() => setFilter(tab.id)}
+          >
+            {tab.title}
+          </button>
+        ))}
+      </div>
+
       <section
-        className="flex flex-col gap-24 lg:gap-[165px] mb-40 lg:mb-150"
         ref={sectionsRefs.works}
+        id="works"
+        className={classes.works}
       >
-        {HOME_SECTIONS.map((item) => (
-          <div key={item.title}>
-            <HomeItem {...item}>{item.childComponent}</HomeItem>
-          </div>
+        {projects.map((item) => (
+          <HomeItem key={item.company + item.title} {...item} />
         ))}
       </section>
-
-      <section ref={sectionsRefs.about} className="mb-32 lg:mb-[270px]">
-        <AboutSection />
-      </section>
-
-      <div
-        className={`${classes.linksContainer}`}
-        ref={sectionsRefs.contact as React.Ref<HTMLDivElement>}
-      >
-        <div>
-          <p className={`${classes.contactText}`}>
-            Open for opportunities, discussion neurodivergence, or just to talk
-            shop.
-          </p>
-        </div>
-        <div className={classes.links}>
-          {CONTACT_LINKS.map((link) => (
-            <div
-              key={link.title}
-              className={`${classes.link} font-large-narrow`}
-            >
-              <a href={link.href} target="_blank" rel="noopener noreferrer">
-                <p>{link.title}</p>
-                <Image
-                  src="/icons/icon-outside-link.svg"
-                  alt=""
-                  width={18}
-                  height={18}
-                />
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

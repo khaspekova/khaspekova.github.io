@@ -5,74 +5,89 @@ import Image from "next/image";
 
 import classes from "@/styles/HomeItem.module.css";
 
-import PictureContainer from "@/components/UI/PictureContainer";
 import { HomeSection } from "@/content/home";
 import { useCursorContext } from "@/hooks/useCursorContext";
 
-import SectionNumber from "@/components/UI/SectionNumber";
-
 interface HomeItemProps extends HomeSection {
-  children?: React.ReactNode;
+  num: number;
 }
 
 export default function HomeItem({
+  num,
   title,
+  company,
   href,
   img,
   description,
   externalUrl,
+  externalLabel,
   cursorText,
-  children,
 }: HomeItemProps) {
   const { setCursorText } = useCursorContext();
 
-  const handleMouseEnter = () => {
-    setCursorText(cursorText || "");
-  };
+  const image = (
+    <Image
+      src={img.src}
+      alt={`${title} · ${company}`}
+      width={1760}
+      height={1140}
+      sizes="(max-width: 768px) 100vw, 880px"
+      loading={img.isPriorityImage ? "eager" : "lazy"}
+      priority={img.isPriorityImage}
+    />
+  );
 
-  const handleMouseLeave = () => {
-    setCursorText("");
-  };
+  const imageHoverProps = cursorText
+    ? {
+        onMouseEnter: () => setCursorText(cursorText),
+        onMouseLeave: () => setCursorText(""),
+      }
+    : {};
 
   return (
-    <div
-      className={classes.homeItem}
-      onMouseEnter={cursorText ? handleMouseEnter : undefined}
-      onMouseLeave={cursorText ? handleMouseLeave : undefined}
-    >
-      <SectionNumber num={2} />
-      <div className={`${classes.info} flex flex-col justify-between`}>
-        <h2 className="text-2xl leading-8 text-black font-medium">{title}</h2>
-        <div className={`${classes.infoBottom} flex flex-col`}>
-          <p className="font-book text-base leading-5 text-black">
-            {description}
-          </p>
+    <article className={classes.homeItem}>
+      <div className={classes.info}>
+        <p className={classes.number}>{String(num).padStart(2, "0")}/</p>
+
+        <div className={classes.text}>
+          <div className={classes.textTop}>
+            <h2 className={classes.title}>
+              {title} · <span className={classes.company}>{company}</span>
+            </h2>
+            <p className={classes.description}>{description}</p>
+          </div>
+
           {externalUrl && (
-            <a href={externalUrl} className="flex gap-[6px]" target="_blank">
-              <p className="underline! font-family-jbmono text-sm leading-[140%] tracking-[0px] font-light!">
-                visit site
-              </p>
-              <Image
-                src="/icons/icon-outside-link-thin.svg"
-                alt=""
-                width={10}
-                height={10}
-              />
-            </a>
+            <div className={classes.live}>
+              <span>See it live:</span>
+              <a
+                href={externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={classes.liveLink}
+              >
+                <span>{externalLabel ?? "visit site"}</span>
+                <Image
+                  src="/icons/arrow-up-right-20.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                />
+              </a>
+            </div>
           )}
         </div>
       </div>
-      <Link href={href} className={classes.image}>
-        <Image
-          src={img.src}
-          alt=""
-          width={820}
-          height={521}
-          loading={img.isPriorityImage ? "eager" : "lazy"}
-          priority={img.isPriorityImage}
-          className="w-full h-auto aspect-3/2"
-        />
-      </Link>
-    </div>
+
+      {href ? (
+        <Link href={href} className={classes.image} {...imageHoverProps}>
+          {image}
+        </Link>
+      ) : (
+        <div className={classes.image} {...imageHoverProps}>
+          {image}
+        </div>
+      )}
+    </article>
   );
 }

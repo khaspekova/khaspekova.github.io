@@ -1,47 +1,28 @@
+/* Footer on home, experience and contact (Figma 7:7314, 7:7299, 7:7085):
+   "©2026" on the left, "woofty doofty" on the right, 80px below content.
+   The row is 32px tall in Figma (it still holds hidden link icons). */
 .footer {
-  margin-bottom: 40px;
-  margin-top: 32px;
+  max-width: 1180px;
+  min-height: 32px;
+  margin: 80px auto 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--font-geist);
+  font-size: 18px;
+  line-height: 25px;
+  color: var(--text-main);
 }
 
-.heavyLine {
-  height: 8px;
-  width: 100%;
-  background-color: var(--black-default);
-}
-
-.bottom {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  font-weight: var(--font-weight-medium);
-}
-
-.bottomLeft {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.woof {
-  text-align: end;
+@media (min-width: 769px) {
+  .footer {
+    width: calc(100% - 60px);
+  }
 }
 
 @media (max-width: 768px) {
-  .bottom {
-    margin-top: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .bottom {
-    grid-template-columns: 1fr;
-    row-gap: 24px;
-  }
-
-  .bottomLeft {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .woof {
-    text-align: center;
+  .footer {
+    margin-top: 56px;
   }
 }
