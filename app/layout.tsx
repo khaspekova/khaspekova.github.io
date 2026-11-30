@@ -20,6 +20,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <noscript>
+          <style>{`[data-scramble="pending"] { color: inherit !important; }`}</style>
+        </noscript>
         <CursorProvider>
           <ScrollProvider>
             <div className="root-layout">

@@ -214,3 +214,9 @@
     cursor: auto;
   }
 }
+
+/* ScrambleText: the real text is invisible until its animation starts.
+   Without JavaScript it is shown as usual (see the <noscript> in layout.tsx) */
+[data-scramble="pending"] {
+  color: transparent;
+}

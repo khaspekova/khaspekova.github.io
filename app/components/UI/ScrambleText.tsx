@@ -31,17 +31,25 @@ export default function ScrambleText({
   letterMs = 55,
 }: ScrambleTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  // null = show the real text (before the start, after the end, no motion)
+  // the scrambled text while the animation runs, otherwise null
   const [shown, setShown] = useState<string | null>(null);
+  // until the animation starts the real text is invisible (but keeps its
+  // place), so it does not flash before the symbols appear
+  const [pending, setPending] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPending(false);
+      return;
+    }
 
     let timer: ReturnType<typeof setInterval> | undefined;
 
     const start = () => {
+      setPending(false);
+      setShown(text.replace(/[^ ]/g, randomSymbol));
       const t0 = performance.now();
       timer = setInterval(() => {
         const elapsed = performance.now() - t0;
@@ -81,7 +89,11 @@ export default function ScrambleText({
   }, [text, scrambleMs, letterMs]);
 
   if (shown === null) {
-    return <span ref={ref}>{text}</span>;
+    return (
+      <span ref={ref} data-scramble={pending ? "pending" : undefined}>
+        {text}
+      </span>
+    );
   }
 
   // split into words; `shown` has the same length and spaces as `text`
