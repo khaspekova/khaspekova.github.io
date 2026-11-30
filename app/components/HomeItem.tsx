@@ -7,6 +7,12 @@ import classes from "@/styles/HomeItem.module.css";
 
 import { HomeSection } from "@/content/home";
 import { useCursorContext } from "@/hooks/useCursorContext";
+import ScrambleText from "@/components/UI/ScrambleText";
+
+// second-level headings decode faster than the page headings; the grey part
+// starts once the first part is done, so the letters run on left to right
+const SUB_SCRAMBLE_MS = 400;
+const SUB_LETTER_MS = 25;
 
 interface HomeItemProps extends HomeSection {
   num: number;
@@ -47,12 +53,30 @@ export default function HomeItem({
   return (
     <article className={classes.homeItem}>
       <div className={classes.info}>
-        <p className={classes.number}>{String(num).padStart(2, "0")}/</p>
+        <p className={classes.number}>
+          <ScrambleText
+            text={`${String(num).padStart(2, "0")}/`}
+            scrambleMs={SUB_SCRAMBLE_MS}
+            letterMs={SUB_LETTER_MS * 3}
+          />
+        </p>
 
         <div className={classes.text}>
           <div className={classes.textTop}>
             <h2 className={classes.title}>
-              {title} · <span className={classes.company}>{company}</span>
+              <ScrambleText
+                text={title}
+                scrambleMs={SUB_SCRAMBLE_MS}
+                letterMs={SUB_LETTER_MS}
+              />{" "}
+              ·{" "}
+              <span className={classes.company}>
+                <ScrambleText
+                  text={company}
+                  scrambleMs={SUB_SCRAMBLE_MS + title.length * SUB_LETTER_MS}
+                  letterMs={SUB_LETTER_MS}
+                />
+              </span>
             </h2>
             <p className={classes.description}>{description}</p>
           </div>

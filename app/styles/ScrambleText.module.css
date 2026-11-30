@@ -1,0 +1,17 @@
+/* see components/UI/ScrambleText.tsx */
+.word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* the real word: invisible but keeps its width and is read by screen readers */
+.hidden {
+  color: transparent;
+}
+
+.scramble {
+  position: absolute;
+  top: 0;
+  left: 0;
+}

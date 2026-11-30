@@ -2,7 +2,8 @@
 .homeItem {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
-  column-gap: 20px;
+  /* 30px: the picture starts 10px further right than in Figma (20px) */
+  column-gap: 30px;
   align-items: stretch;
 }
 
@@ -81,6 +82,30 @@
   overflow: hidden;
   border-radius: 10px;
   aspect-ratio: 880 / 570;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* on hover the picture lifts slightly towards the viewer and gets a soft
+   shadow (like the cards on spont.nl). Only for mouse/trackpad. */
+@media (hover: hover) and (pointer: fine) {
+  .image:hover {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow:
+      0 24px 48px -16px rgba(16, 24, 40, 0.18),
+      0 6px 16px -4px rgba(16, 24, 40, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: box-shadow 0.35s ease;
+  }
+
+  .image:hover {
+    transform: none;
+  }
 }
 
 .image img {

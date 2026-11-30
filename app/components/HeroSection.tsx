@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import classes from "@/styles/Home.module.css";
 
+import ScrambleText from "@/components/UI/ScrambleText";
+
 // Figma node 1:25919: logo, name, role and short bio
 export default function HeroSection() {
   return (
@@ -16,7 +18,9 @@ export default function HeroSection() {
       />
       <div className={classes.heroText}>
         <div className={classes.name}>
-          <p className={classes.nameTitle}>Kristina K.</p>
+          <p className={classes.nameTitle}>
+            <ScrambleText text="Kristina K." />
+          </p>
           <p className={classes.nameRole}>Product Designer</p>
         </div>
         <p className={classes.bio}>

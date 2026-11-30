@@ -3,7 +3,7 @@ export const NAV_ITEMS = [
   { id: "home", title: "Kristina", subtitle: "Khaspekova" },
   {
     id: "works",
-    title: "Selected Works",
+    title: "Selected works",
     subtitle: "02/",
   },
   { id: "about", title: "About", subtitle: "03/" },
@@ -19,7 +19,7 @@ export interface PillNavItem {
 }
 
 export const PILL_NAV_ITEMS: PillNavItem[] = [
-  { id: "works", title: "Selected work", href: "/#works" },
+  { id: "works", title: "Selected works", href: "/#works" },
   { id: "experience", title: "Experience", href: "/experience" },
   { id: "contact", title: "Contact", href: "/contact" },
 ];

@@ -29,7 +29,7 @@ export default function MainNavigation() {
 
   const path = pathname.replace(/\/$/, "") || "/";
 
-  // "Selected work" scrolls to the projects (going home first if needed),
+  // "Selected works" scrolls to the projects (going home first if needed),
   // Experience and Contact are their own pages
   const goTo = (item: PillNavItem) => {
     if (item.id !== "works") {
