@@ -41,14 +41,49 @@
   background: none;
 }
 
-.email img {
-  display: block;
-  width: 641px;
-  max-width: 100%;
-  height: auto;
+/* big lettering, sized like the old 641×225 picture (Figma 7:7010):
+   104px Helvetica, 120px from baseline to baseline, a thick underline that
+   skips the descenders (3px under the first line, 19px under the second) */
+.email {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: min(104px, 14vw);
+  line-height: 1.154;
+  letter-spacing: 0;
+  color: #000;
+  text-align: left;
+  transition: opacity 0.2s ease;
+  /* the line box starts 0.2em above the letters and ends a bit higher than
+     the picture did; these keep the letters exactly where the picture was */
+  margin-top: calc(122px - 0.197em);
+  padding-bottom: 0.053em;
 }
 
-.email:hover img {
+.emailLine {
+  display: block;
+  white-space: nowrap;
+  --underline-offset: 0.03em;
+}
+
+.emailLine + .emailLine {
+  --underline-offset: 0.183em;
+}
+
+/* the underline is set on every inner span too, so it stays under the
+   letters while they are scrambled */
+.emailLine,
+.emailLine * {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.077em;
+  text-underline-offset: var(--underline-offset);
+  text-decoration-skip-ink: auto;
+  text-decoration-color: #000;
+}
+
+.at {
+  color: var(--orange-new);
+}
+
+.email:hover {
   opacity: 0.85;
 }
 
@@ -63,7 +98,7 @@
   }
 
   .email {
-    margin-top: 64px;
+    margin-top: calc(64px - 0.197em);
     padding-left: 0;
   }
 }

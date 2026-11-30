@@ -5,11 +5,15 @@ import { useEffect, useRef } from "react";
 import classes from "@/styles/Contact.module.css";
 
 import { useCursorContext } from "@/hooks/useCursorContext";
+import ScrambleText from "@/components/UI/ScrambleText";
 
 // Big email lettering on the contact page: the cursor says "copy",
 // a click copies the address and the cursor says "copied" for a moment.
+// The lettering is live text (it used to be email_khaspekova.svg), so it can
+// "decode" like the headings: "k.khaspekova" / "@gmail.com" with an orange @.
 export default function EmailCopy({ email }: { email: string }) {
   const { setCursorText } = useCursorContext();
+  const [local, domain] = email.split("@");
   const isHovering = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -56,13 +60,15 @@ export default function EmailCopy({ email }: { email: string }) {
         setCursorText("");
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/email_khaspekova.svg"
-        alt={email}
-        width={641}
-        height={225}
-      />
+      <span className={classes.emailLine}>
+        <ScrambleText text={local} />
+      </span>
+      <span className={classes.emailLine}>
+        <span className={classes.at}>
+          <ScrambleText text="@" scrambleMs={700 + local.length * 55} />
+        </span>
+        <ScrambleText text={domain} scrambleMs={700 + (local.length + 1) * 55} />
+      </span>
     </button>
   );
 }
