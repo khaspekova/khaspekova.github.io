@@ -1,6 +1,6 @@
 .container {
   background-color: var(--black-table);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-geist);
   margin-bottom: 80px;
 }
 

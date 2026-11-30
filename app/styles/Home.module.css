@@ -6,11 +6,6 @@
   color: var(--text-main);
 }
 
-/* the redesigned home page sits on white (case pages keep the cream background) */
-:global(body):has(.homeContainer) {
-  background-color: var(--white-default);
-}
-
 .homeContainer section {
   scroll-margin-top: 100px;
 }

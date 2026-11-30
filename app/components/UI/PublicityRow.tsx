@@ -27,7 +27,7 @@ export default function PublicityRow({
             </p>
           ))}
         </div>
-        <p className="text-gray-publicity text-sm font-medium font-family-jbmono">
+        <p className="text-gray-publicity text-sm font-medium font-family-geist-mono">
           {where}
         </p>
       </div>

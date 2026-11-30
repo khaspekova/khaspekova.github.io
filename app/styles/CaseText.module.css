@@ -15,7 +15,7 @@
   font-size: 16px;
   line-height: 140%;
   font-weight: var(--font-weight-light);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-geist);
 }
 
 .content ul {
