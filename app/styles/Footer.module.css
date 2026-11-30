@@ -19,6 +19,12 @@
   .footer {
     width: calc(100% - 60px);
   }
+
+  /* case pages: no 1180px limit, so the footer lines up with the content
+     50px from the window edges on wide screens too */
+  .footer.wide {
+    max-width: none;
+  }
 }
 
 @media (max-width: 768px) {

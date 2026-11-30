@@ -1,0 +1,14 @@
+/* Case pages (Boucoup, Design system, Saving feature).
+   On desktop the content sits 50px from the window edges, like the home page
+   (20px from .root-layout + 30px here). Mobile keeps the old margins. */
+@media (min-width: 769px) {
+  .case {
+    padding: 0 30px;
+  }
+
+  /* full-width blocks (black table, wide images) still reach the edges */
+  .case :global(.overflowComponent) {
+    margin-left: -50px;
+    margin-right: -50px;
+  }
+}

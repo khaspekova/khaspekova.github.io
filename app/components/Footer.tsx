@@ -6,6 +6,9 @@ import classes from "@/styles/Footer.module.css";
 
 import { useScrollContext } from "@/hooks/useScrollContext";
 
+// case pages: the content there is full width with 50px side margins
+const CASE_PAGES = ["/boucoup", "/design-system", "/saving-feature"];
+
 // Figma nodes 7:7314 (home), 7:7299 (experience), 7:7085 (contact).
 // LinkedIn/CV links are hidden in the footer in Figma; they live on the
 // contact page. The old big email block lives in UI/VectorEmail.tsx.
@@ -17,13 +20,14 @@ export default function Footer() {
   const path = pathname.replace(/\/$/, "");
   const isContact = path === "/contact";
   const isExperience = path === "/experience";
+  const isCase = CASE_PAGES.includes(path);
 
-  if (!isHome && !isContact && !isExperience) return null;
+  if (!isHome && !isContact && !isExperience && !isCase) return null;
 
   return (
     <footer
       id={isHome ? "contact" : undefined}
-      className={classes.footer}
+      className={`${classes.footer} ${isCase ? classes.wide : ""}`}
       ref={
         isHome ? (sectionsRefs.contact as React.Ref<HTMLElement>) : undefined
       }

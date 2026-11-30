@@ -35,6 +35,13 @@
   grid-template-columns: unset;
 }
 
+/* the table spans the full window; its text lines up 50px from the edge */
+@media (min-width: 769px) {
+  .row {
+    margin: 0 50px;
+  }
+}
+
 @media (max-width: 768px) {
   .row {
     grid-template-columns: 1fr 1fr 1fr 2fr;
