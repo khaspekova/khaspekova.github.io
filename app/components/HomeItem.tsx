@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -30,6 +31,33 @@ export default function HomeItem({
   cursorText,
 }: HomeItemProps) {
   const { setCursorText } = useCursorContext();
+
+  // phones have no cursor, so "coming soon" is shown as a badge on the
+  // picture while it passes the middle of the screen (like the "VIEW" badge
+  // on marcellozanetta.com). The badge is only visible on touch screens.
+  const imageRef = useRef<HTMLElement | null>(null);
+  const [inFocus, setInFocus] = useState(false);
+
+  useEffect(() => {
+    const el = imageRef.current;
+    if (!cursorText || !el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInFocus(entry.isIntersecting),
+      // the middle 40% of the screen
+      { rootMargin: "-30% 0px -30% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [cursorText]);
+
+  const badge = cursorText && (
+    <span
+      className={`${classes.badge} ${inFocus ? classes.badgeVisible : ""}`}
+      aria-hidden="true"
+    >
+      {cursorText}
+    </span>
+  );
 
   const image = (
     <Image
@@ -104,12 +132,27 @@ export default function HomeItem({
       </div>
 
       {href ? (
-        <Link href={href} className={classes.image} {...imageHoverProps}>
+        <Link
+          href={href}
+          className={classes.image}
+          ref={(el) => {
+            imageRef.current = el;
+          }}
+          {...imageHoverProps}
+        >
           {image}
+          {badge}
         </Link>
       ) : (
-        <div className={classes.image} {...imageHoverProps}>
+        <div
+          className={classes.image}
+          ref={(el) => {
+            imageRef.current = el;
+          }}
+          {...imageHoverProps}
+        >
           {image}
+          {badge}
         </div>
       )}
     </article>

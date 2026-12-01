@@ -78,6 +78,7 @@
 }
 
 .image {
+  position: relative;
   display: block;
   overflow: hidden;
   border-radius: 10px;
@@ -112,6 +113,42 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* "coming soon" badge for phones (see HomeItem.tsx). Hidden on computers,
+   where the cursor shows the same words */
+.badge {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .badge {
+    display: block;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0.3);
+    -webkit-backdrop-filter: blur(32px);
+    backdrop-filter: blur(32px);
+    font-family: var(--font-geist-mono);
+    font-size: 12px;
+    line-height: 14px;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+    pointer-events: none;
+  }
+
+  .badgeVisible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 1024px) {
