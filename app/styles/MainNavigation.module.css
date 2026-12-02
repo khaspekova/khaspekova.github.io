@@ -1,41 +1,86 @@
-/* Pill header (Figma node 5:5355) */
-.nav {
+/* Header bar (like marcellozanetta.com, in the site's fonts on white) */
+.header {
   position: sticky;
   top: 0;
   z-index: 999;
-  display: flex;
-  justify-content: center;
-  padding-top: 18px;
-  pointer-events: none;
+  /* stretch to the window edges (.root-layout has 20px side margins) */
+  margin: 0 -20px;
+  background-color: var(--white-background);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
 }
 
-.pill {
-  pointer-events: auto;
+.header.scrolled {
+  border-bottom-color: var(--gray-divider);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  padding: 24px 40px;
+  font-family: var(--font-geist-mono);
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-main);
+}
+
+.name {
+  justify-self: start;
+  transition: color 0.2s ease;
+}
+
+.name:hover {
+  color: var(--purple-hover);
+}
+
+.clock {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 12px 20px;
-  margin: 0;
-  border: 1px solid rgba(92, 92, 92, 0.3);
-  border-radius: 40px;
-  background-color: rgba(255, 255, 255, 0.03);
-  font-family: var(--font-geist);
-  font-size: 15px;
-  line-height: 23px;
-  white-space: nowrap;
-  transition: background-color 0.3s ease;
+  gap: 8px;
 }
 
-/* once the page is scrolled the pill floats over images: keep text readable */
-.pill.scrolled {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #1ed760;
+  box-shadow: 0 0 0 0 rgba(30, 215, 96, 0.5);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 215, 96, 0.5);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(30, 215, 96, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  grid-column: 3 / 5;
+  justify-self: end;
+  display: flex;
+  gap: 56px;
+  margin: 0;
 }
 
 .item {
   color: var(--gray-main);
-  font-weight: var(--font-weight-book);
   transition: color 0.2s ease;
 }
 
@@ -43,7 +88,6 @@
   color: var(--purple-hover);
 }
 
-/* in Figma the active item only changes colour, the weight stays regular */
 .item.active {
   color: var(--text-main);
 }
@@ -80,10 +124,35 @@
   transform: translateY(-6px) rotate(-45deg);
 }
 
-@media (max-width: 400px) {
-  .pill {
+@media (max-width: 1024px) {
+  .links {
+    gap: 32px;
+  }
+}
+
+/* phones: name and time on top, links below */
+@media (max-width: 768px) {
+  .header {
+    margin: 0 -16px;
+  }
+
+  .bar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    row-gap: 12px;
+    padding: 16px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .clock {
+    justify-self: end;
+  }
+
+  .links {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    justify-content: space-between;
     gap: 16px;
-    padding: 10px 16px;
-    font-size: 14px;
   }
 }
