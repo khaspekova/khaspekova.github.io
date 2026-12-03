@@ -181,17 +181,19 @@ export default function Boucoup() {
         </div>
       </div>
 
-      {/* outcome text with the phone cut-out next to it */}
+      {/* outcome text with the phone cut-out next to it, 48px below */}
       <section className={classes.outcome}>
         <Text {...OUTCOME} />
-        <div className={classes.outcomePhone}>
-          <Image
+        <div className={classes.outcomeShape}>
+          <div className={classes.outcomePhone}>
+            <Image
             src={OUTCOME_IMAGE.src}
             alt={OUTCOME_IMAGE.alt}
             width={2048}
             height={1091}
-            sizes="1400px"
-          />
+              sizes="1400px"
+            />
+          </div>
         </div>
       </section>
     </div>

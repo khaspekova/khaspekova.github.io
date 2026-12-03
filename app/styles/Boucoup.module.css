@@ -341,25 +341,26 @@
   height: 102.09%;
 }
 
-/* ---- outcome: text and the phone cut-out ---- */
+/* ---- outcome: text and the phone cut-out, side by side, centred ---- */
 .outcome {
   display: grid;
-  grid-template-columns: 580px 1fr;
-  align-items: start;
-  margin-top: 85px !important;
-  /* the footer is 80px below; in Figma it is 88px */
-  margin-bottom: 8px;
+  grid-template-columns: 580px auto;
+  column-gap: 89px;
+  align-items: center;
+  margin-top: 48px !important;
 }
 
-.outcome .text {
-  margin-top: 168px;
+/* the phone sits inside a 463.8 x 614 cut-out shape */
+.outcomeShape {
+  width: 463.837px;
+  height: 614px;
+  padding: 36.706px 0 0 13.014px;
 }
 
 .outcomePhone {
   position: relative;
   width: 433.804px;
   height: 564.613px;
-  margin-left: 101px;
   overflow: hidden;
   -webkit-mask: url("/images/boucoup/v2/outcome-mask.svg") no-repeat;
   mask: url("/images/boucoup/v2/outcome-mask.svg") no-repeat;
@@ -382,10 +383,6 @@
   .outcome {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 40px;
-  }
-
-  .outcomePhone {
-    margin-left: 0;
   }
 }
 
@@ -417,15 +414,11 @@
 
   .outcome {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 80px !important;
+    margin-top: 40px !important;
   }
 
-  .outcome .text {
-    margin-top: 0;
-  }
-
-  .outcomePhone {
-    margin: 24px auto 0;
+  .outcomeShape {
+    margin: 0 auto;
     zoom: 0.75;
   }
 }

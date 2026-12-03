@@ -1,154 +1,137 @@
-import classes from "@/styles/contentClasses.module.css";
+// Saving feature case page texts (Figma node 104:5228, 2026 redesign).
+// A text block is a grey mono heading and lines of body text.
 
-export const TABLE_CONTENT = [
-  "Mobile app",
-  "Interaction, UI design, user research, facilitation, prototyping, usability testing, project scoping",
-  "Product Manager\nEngineering team UX\nCopywriter",
-  "At BankingOn, I led the design of a youth savings feature for our B2B white-label banking app for credit unions. The interface balances engaging visuals for children with trust-building controls for parents, promoting financial literacy through goal-based saving.",
-];
+import type { TextBlock } from "@/content/boucoup";
 
-export const SECTIONS = [
-  {
-    rows: [
-      {
-        title: "Saving Feature",
-        paragraph: [
-          "— a tool that incentivises the child to save money and allows the parent to work with the teenager to create a savings goal.",
-        ],
-      },
-    ],
+export const INTRO = {
+  title: "Saving feature",
+  description:
+    "is the Goals feature inside Boucoup. Teens save toward something they actually want, and parents can suggest goals, add money and follow the progress. I designed it end to end, from research to the shipped screens.",
+};
+
+export const ROLE: TextBlock = {
+  title: "Role",
+  lines: [
+    "Lead designer: research, interaction and UI, prototyping, usability testing.",
+  ],
+};
+
+export const TEAM: TextBlock = {
+  title: "Team",
+  lines: ["Product Manager, Engineering team, UX Copywriter"],
+};
+
+export const PROBLEM: TextBlock = {
+  title: "The problem",
+  lines: [
+    "After the MVP launch, research showed a gap. Teens had nowhere to put money aside for something specific, and parents had no way to teach them how. That hurt satisfaction, and it hurt the numbers.",
+  ],
+};
+
+export const RESEARCH: TextBlock = {
+  title: "Research",
+  lines: [
+    "I looked at competitors and talked to families. Most apps either felt built for adults or treated kids' savings as an afterthought. Kids responded to seeing their goal: a picture of the thing they wanted. Parents wanted to see what was going on and stay in control.",
+  ],
+};
+
+export const GOALS: TextBlock = {
+  title: "Goals",
+  lines: [
+    "With our PM, I shaped one feature: Goals. A teen sets a target, and a parent can suggest one and follow the progress. Subgoals and rewards were tempting, so we wrote them down for later instead of shipping them now.",
+  ],
+};
+
+export const HIDING: TextBlock = {
+  title: "Hiding the bank",
+  lines: [
+    "The tricky part was the banking system underneath: every goal is its own account. I nested those accounts inside Goals, so the main screen stays clean and nobody has to think about account structures to save for a longboard.",
+  ],
+};
+
+export const TESTING: TextBlock = {
+  title: "Testing",
+  lines: [
+    "I tested with nine parent-child pairs. Kids loved the goal pictures but kept losing track of their progress. So the pictures got bigger, and the way from the dashboard to a goal got shorter.",
+  ],
+};
+
+export const BUILDING: TextBlock = {
+  title: "Building it",
+  lines: [
+    "Other parts of the product were changing at the same time, so the designs had to keep up. I added the components Goals needed to the design library and built them to be reused beyond it. Next time I'd run quick corridor tests earlier: it would have saved engineering time.",
+  ],
+};
+
+// lines starting with "- " are shown as a list
+export const OUTCOME: TextBlock = {
+  title: "Outcome",
+  lines: [
+    "Business Impact: Demo requests increased from 5 to 20 per week",
+    "",
+    "User Impact:",
+    "- User Engagement: 4% increase in app openings within the first month",
+    "- User Satisfaction: 97% positive feedback",
+    "- Performance: 3% error rate, with task completion times meeting benchmarks",
+  ],
+};
+
+const DIR = "/images/savings/v2";
+
+// four teen dashboards in phone frames (first card)
+export const HERO_PHONES = [
+  { src: `${DIR}/phone-1.png`, width: 761, height: 1625 },
+  { src: `${DIR}/phone-2.png`, width: 381, height: 813 },
+  { src: `${DIR}/phone-3.png`, width: 381, height: 813 },
+  { src: `${DIR}/phone-4.png`, width: 381, height: 813 },
+].map((p) => ({ ...p, alt: "Teen app: savings goals on the dashboard" }));
+
+export const PHONE_FRAME_DIR = `${DIR}/dev`;
+
+// research: one big screenshot and two crops of another
+export const RESEARCH_IMAGES = {
+  main: {
+    src: `${DIR}/research-1.png`,
+    width: 1866,
+    height: 972,
+    alt: "Competitor analysis table",
   },
-  {
-    rows: [
-      {
-        title: "Challenge",
-        paragraph: [
-          "After launching our MVP, user research revealed a critical gap: children had no structured way to save money, and parents lacked tools to teach responsible financial habits. This limitation was affecting both user satisfaction and our business metrics.",
-        ],
-      },
-      {
-        title: "Solution",
-        paragraph: ["I designed a dual-interface youth banking solution with:"],
-        list: [
-          "Child-friendly visuals alongside parental controls",
-          "Visual goal-based savings trackers",
-          "Parental oversight with notifications",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/savings/solution.webp",
-      containerClassName: "flex !items-end !h-auto",
-      pictureClassName: classes.solutionImage,
-      width: 4956,
-      height: 1936,
-      isDarkBg: true,
-    },
+  side: {
+    src: `${DIR}/research-2.png`,
+    width: 2258,
+    height: 736,
+    alt: "Research findings",
   },
-  {
-    rows: [
-      {
-        title: "Understanding the Problem",
-        paragraph: [
-          "User research revealed children lacked structured savings capabilities in our app. This presented an opportunity to design an engaging feature appealing to young users while giving parents tools to teach financial responsibility. Through competitive analysis and family interviews, I found competing apps either had adult-oriented interfaces or inadequate children's savings features. Research showed children respond best to visual goal representations, while parents prioritize transparency and control over their children's financial activities.",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/savings/understanding.webp",
-      containerClassName: classes.bocoupUnderstandingImageContainer,
-      pictureClassName: classes.imageHeight80,
-      width: 3974,
-      height: 2084,
-      isDarkBg: true,
-    },
-  },
-  {
-    rows: [
-      {
-        title: "Concept Development",
-        paragraph: [
-          'I partnered with our product manager to develop the "Goals" feature, allowing children to set specific savings targets while giving parents the ability to suggest goals and monitor progress. Additional functionality like subgoals and rewards was documented for potential future implementation based on testing results.',
-        ],
-      },
-      {
-        title: "Design Challenges",
-        paragraph: [
-          "I addressed a key technical constraint by designing a solution that nested multiple banking system accounts within the Goals feature, maintaining a clean main interface. The design progressed from initial wireframes focusing on core flows (goal setup, tracking, and achievement) to detailed screens covering goal creation, image selection, progress visualization, and dashboard integration.",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/savings/challenges.webp",
-      containerClassName: classes.challengesImageContainer,
-      pictureClassName: classes.imageHeight80,
-      width: 4328,
-      height: 2892,
-    },
-  },
-  {
-    rows: [
-      {
-        title: "Collaboration & Implementation",
-        paragraph: [
-          "Throughout development, I collaborated closely with our engineering team to address technical constraints. As parallel changes were being introduced to other parts of the product, I needed to rapidly adapt designs while maintaining consistency. This required creating new components for our design library that would support both the Goals feature and future product evolution.",
-        ],
-      },
-      {
-        title: "Testing & Refinement",
-        paragraph: [
-          "I validated our design through usability testing with nine parent-child pairs. Results showed children were motivated by goal imagery but sometimes struggled to locate progress information. In response, I enhanced the visual prominence of goal images and streamlined navigation between dashboard and goal details. This iterative design process continued until we achieved a solution that satisfied both user needs and business requirements.",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/savings/testing.webp",
-      containerClassName: classes.bocoupTestingImageContainer,
-      pictureClassName: classes.imageHeight80,
-      width: 4132,
-      height: 2100,
-      isDarkBg: true,
-    },
-  },
-  {
-    rows: [
-      {
-        title: "Results",
-        paragraph: [
-          `Business Impact: Demo requests increased from 5 to 20 per week`,
-          null,
-          `User Impact:`,
-        ],
-        list: [
-          "User Engagement: 4% increase in app openings within the first month",
-          "User Satisfaction: 97% positive feedback",
-          "Performance: 3% error rate, with task completion times meeting benchmarks",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/savings/results.webp",
-      containerClassName: "justify-start h-auto !max-h-[800px]",
-      pictureClassName: classes.resultsImage,
-      width: 4968,
-      height: 1684,
-    },
-  },
-  {
-    rows: [
-      {
-        title: "Key Learnings",
-        paragraph: [
-          "Early corridor testing would have saved development time, but our close collaboration with engineers throughout the process helped us move efficiently despite this limitation. Involving technical stakeholders early in the design process was crucial for addressing implementation challenges.",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/savings/schema_new.webp",
-      isFullWidth: true,
-      pictureClassName: classes.schemaImage,
-      width: 5120,
-      height: 3068,
-    },
-  },
+};
+
+// grey band: four research screenshots
+export const COMPARE_IMAGES = [
+  { src: `${DIR}/compare-1.png`, width: 3669, height: 3314 },
+  { src: `${DIR}/compare-2.png`, width: 2342, height: 1516 },
+  { src: `${DIR}/compare-3.png`, width: 1280, height: 772 },
+  { src: `${DIR}/compare-4.png`, width: 2334, height: 1452 },
+].map((p) => ({ ...p, alt: "Savings apps from other banks" }));
+
+export const GOAL_IMAGES = [
+  { src: `${DIR}/goal-1.png`, width: 1140, height: 2436 },
+  { src: `${DIR}/goal-2.png`, width: 1140, height: 2436 },
+  { src: `${DIR}/goal-3.png`, width: 1140, height: 2440 },
+  { src: `${DIR}/goal-4.png`, width: 380, height: 812 },
+].map((p) => ({ ...p, alt: "Goals screens in the teen app" }));
+
+export const FLOW_IMAGE = {
+  src: `${DIR}/flow.png`,
+  width: 4096,
+  height: 1823,
+  alt: "Goals user flow",
+};
+
+// building it: six screens in a row
+export const BUILD_IMAGES = [
+  { src: `${DIR}/build-1.png`, alt: "Create a new goal" },
+  { src: `${DIR}/build-2.png`, alt: "Goal confirmation" },
+  { src: `${DIR}/build-3.png`, alt: "Past goal details" },
+  { src: `${DIR}/build-4.png`, alt: "Active goals list" },
+  { src: `${DIR}/build-5.png`, alt: "Goal details, empty" },
+  { src: `${DIR}/build-6.png`, alt: "Goal details with some money" },
 ];

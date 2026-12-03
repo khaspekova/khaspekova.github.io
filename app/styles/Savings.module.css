@@ -1,0 +1,420 @@
+/* Saving feature case page (Figma node 104:5228). The shared layout (page,
+   text, cards, full-width blocks) comes from Boucoup.module.css; this file
+   holds what is only on this page. Pictures are placed in % of their card. */
+
+.title {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: var(--font-weight-book);
+  color: var(--gray-main);
+}
+
+/* in Figma the first card is 135px under the role and team */
+.hero {
+  margin-top: 135px !important;
+}
+
+/* a full-width picture right after a text sits 33px below it */
+.band,
+.flow {
+  margin-top: 33px !important;
+}
+
+/* ---- four phones ---- */
+.phones {
+  position: absolute;
+  left: 4.237%;
+  top: 9.6%;
+  width: 91.525%;
+  display: flex;
+  gap: 3.682%;
+}
+
+.phone {
+  position: relative;
+  flex: 0 0 22.26%;
+  aspect-ratio: 240.402 / 488.033;
+}
+
+.phone > * {
+  position: absolute;
+}
+
+.phoneScreen {
+  left: 4.135%;
+  top: 2.037%;
+  width: 90.977%;
+  height: 95.741%;
+  overflow: hidden;
+  border-radius: 12.4% / 5.8%;
+  box-shadow: 0 0 3.6px 0 rgba(0, 0, 0, 0.15);
+}
+
+.phoneScreen img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* frame parts (left, top, width, height in % of the phone) */
+.phone img.phoneButtons {
+  left: 99.24%;
+  top: 24.87%;
+  width: 0.71%;
+  height: 11.88%;
+}
+
+.phone img.phoneSurround {
+  left: 0;
+  top: 0;
+  width: 99.25%;
+  height: 100%;
+}
+
+.phone img.phoneBezel {
+  left: 1.13%;
+  top: 0.56%;
+  width: 96.61%;
+  height: 98.7%;
+}
+
+.phone img.phoneCamera {
+  left: 57.89%;
+  top: 1.85%;
+  width: 3.76%;
+  height: 1.85%;
+}
+
+.phone img.phoneSpeaker {
+  left: 43.98%;
+  top: 2.41%;
+  width: 11.28%;
+  height: 0.55%;
+}
+
+.antenna1,
+.antenna2,
+.antenna3,
+.antenna4 {
+  background-color: #414141;
+}
+
+.antenna1 {
+  inset: 9.1% 98.76% 90.19% 0.05%;
+}
+
+.antenna2 {
+  inset: 89.1% 98.76% 10.19% 0.05%;
+}
+
+.antenna3 {
+  inset: 89.1% 0.76% 10.19% 98.05%;
+}
+
+.antenna4 {
+  inset: 99.34% 78.78% 0.08% 19.79%;
+}
+
+/* ---- research card ---- */
+.research {
+  aspect-ratio: 1180 / 647;
+}
+
+.research1,
+.research2,
+.research3 {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 0 2px 0 #6f7074;
+}
+
+.research1 {
+  left: 6.003%;
+  top: 16.443%;
+  width: 50.264%;
+  height: 68.195%;
+  border-radius: 8px;
+}
+
+.research1 img {
+  left: -19.16%;
+  top: 8.27%;
+  width: 119.12%;
+  height: 83.41%;
+}
+
+.research2,
+.research3 {
+  left: 58.369%;
+  width: 34.272%;
+  border-radius: 4px;
+}
+
+.research2 {
+  top: 9.274%;
+  height: 39.328%;
+}
+
+.research2 img {
+  left: -3.66%;
+  top: -5.18%;
+  width: 211.35%;
+  height: 109.3%;
+}
+
+.research3 {
+  top: 52.434%;
+  height: 39.374%;
+}
+
+.research3 img {
+  left: -107.45%;
+  top: -5.24%;
+  width: 211.52%;
+  height: 109.17%;
+}
+
+/* ---- grey band (1289 x 604 in Figma, a bit wider than the frame) ---- */
+.band {
+  aspect-ratio: 1289 / 604;
+  border-radius: 10px;
+  background-color: #f3f3f3;
+  box-shadow: inset 0 0 20px 0 rgba(68, 81, 162, 0.05);
+}
+
+.compare1,
+.compare2,
+.compare3,
+.compare4 {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 1.5px 0 #6f7074;
+}
+
+.compare1 {
+  left: 18.445%;
+  top: 8.794%;
+  width: 33.245%;
+  height: 48.506%;
+  border-radius: 6px;
+}
+
+.compare1 img {
+  left: -0.02%;
+  top: -0.03%;
+  width: 100%;
+  height: 132.24%;
+}
+
+.compare2 {
+  left: 27.717%;
+  top: 60.196%;
+  width: 23.973%;
+  height: 33.182%;
+}
+
+.compare2 img {
+  left: -23.07%;
+  top: -9.26%;
+  width: 148.79%;
+  height: 148.57%;
+}
+
+.compare3 {
+  left: 53.047%;
+  top: 6.623%;
+  width: 26.347%;
+  height: 45.61%;
+}
+
+.compare3 img {
+  left: -22.62%;
+  top: -0.47%;
+  width: 145.66%;
+  height: 108.46%;
+}
+
+.compare4 {
+  left: 53.047%;
+  top: 55.128%;
+  width: 20.071%;
+  height: 38.249%;
+}
+
+.compare4 img {
+  left: -28.78%;
+  top: 0;
+  width: 188.84%;
+  height: 124.73%;
+}
+
+/* ---- four goal screens ---- */
+.goal1,
+.goal2,
+.goal3,
+.goal4 {
+  position: absolute;
+  top: 8.44%;
+  height: 83.121%;
+  overflow: hidden;
+  border: clamp(1px, 0.165vw, 1.95px) solid #000;
+  border-radius: 8.4% / 3.88%;
+  box-shadow: 0 0 2px 0 #6f7074;
+}
+
+.goal1 {
+  left: 7.66%;
+  width: 19.662%;
+}
+
+.goal2 {
+  left: 29.305%;
+  width: 19.58%;
+}
+
+.goal3 {
+  left: 50.867%;
+  width: 19.745%;
+}
+
+.goal4 {
+  left: 72.595%;
+  top: 8.278%;
+  width: 19.745%;
+  height: 83.444%;
+}
+
+.goals img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- user flow, full width ---- */
+.flow {
+  aspect-ratio: 1296 / 781;
+}
+
+.flow img {
+  left: -12.7%;
+  top: -12.7%;
+  width: 172.9%;
+  height: 128.42%;
+}
+
+/* ---- six screens ---- */
+.build {
+  aspect-ratio: 1180 / 743;
+}
+
+.build1,
+.build2,
+.build3,
+.build4,
+.build5,
+.build6 {
+  position: absolute;
+  top: 25.976%;
+  height: 48.054%;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 0 1.7px 0 #6f7074;
+}
+
+.build1 {
+  left: 5.085%;
+  width: 12.263%;
+  border-radius: 0 5px 5px 0;
+}
+
+.build2 {
+  left: 19.089%;
+  width: 14.222%;
+}
+
+.build3 {
+  left: 35.052%;
+  width: 14.149%;
+}
+
+.build4 {
+  left: 50.943%;
+  width: 14.149%;
+}
+
+.build5 {
+  left: 66.834%;
+  width: 14.222%;
+}
+
+.build6 {
+  left: 82.798%;
+  width: 12.118%;
+  border-radius: 5px 0 0 5px;
+}
+
+.build img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.build .build1 img {
+  inset: auto;
+  top: 0;
+  left: -15.51%;
+  width: 115.63%;
+}
+
+.build .build6 img {
+  inset: auto;
+  top: 0;
+  left: -0.13%;
+  width: 117.02%;
+}
+
+/* bullet list in a text block */
+.list {
+  padding-left: 22px;
+  list-style: disc;
+}
+
+/* in Figma the outcome is 56px under the last card */
+.outcome {
+  margin-top: 56px !important;
+}
+
+/* ---- phones ---- */
+@media (max-width: 768px) {
+  .hero {
+    margin-top: 40px !important;
+  }
+
+  .band {
+    border-radius: 0;
+  }
+
+  .outcome {
+    margin-top: 32px !important;
+  }
+
+  .research1 {
+    border-radius: 4px;
+  }
+
+  .build1,
+  .build2,
+  .build3,
+  .build4,
+  .build5,
+  .build6 {
+    border-radius: 2px;
+  }
+}
