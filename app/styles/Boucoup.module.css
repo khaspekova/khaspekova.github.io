@@ -142,15 +142,21 @@
   height: 113.56%;
 }
 
-/* four themes: in Figma the row is a bit wider than the card, so the
-   phones on the sides are cut off */
+/* four themes: a grey band the full width of the window (1282 x 604 in
+   Figma); the outer phones touch its edges and are cut off */
+.themes {
+  aspect-ratio: 1282 / 604;
+  border-radius: 10px;
+  background-color: var(--gray-feature-bg);
+  box-shadow: inset 0 0 20px 0 rgba(68, 81, 162, 0.05);
+}
+
 .themesTrack {
   position: absolute;
-  left: 50%;
+  left: 0;
   top: 24.503%;
-  width: 106.877%;
+  width: 100%;
   height: 50.993%;
-  transform: translateX(-50%);
 }
 
 .theme1,
@@ -165,22 +171,22 @@
 
 .theme1 {
   left: 0;
-  width: 18.475%;
+  width: 18.175%;
 }
 
 .theme2 {
-  left: 22.949%;
-  width: 24.699%;
+  left: 23.049%;
+  width: 24.297%;
 }
 
 .theme3 {
-  left: 52.162%;
-  width: 24.699%;
+  left: 52.263%;
+  width: 24.297%;
 }
 
 .theme4 {
-  left: 81.513%;
-  width: 18.475%;
+  left: 81.814%;
+  width: 18.175%;
 }
 
 .theme1 img,
@@ -410,6 +416,10 @@
 
   .card {
     border-radius: 8px;
+  }
+
+  .themes {
+    border-radius: 0;
   }
 
   .outcome {

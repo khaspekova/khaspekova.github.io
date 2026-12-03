@@ -101,8 +101,8 @@ export default function Boucoup() {
       </div>
 
       <Text {...RESEARCH} />
-      {/* the same screens in four client themes */}
-      <div className={`${classes.card} ${classes.themes}`}>
+      {/* the same screens in four client themes, full width */}
+      <div className={`${classes.fullBleed} ${classes.themes}`}>
         <div className={classes.themesTrack}>
           {THEME_IMAGES.map((img, i) => (
             <div key={img.src} className={classes[`theme${i + 1}`]}>
@@ -111,7 +111,7 @@ export default function Boucoup() {
                 alt={img.alt}
                 width={1072}
                 height={1060}
-                sizes="(max-width: 1280px) 25vw, 312px"
+                sizes="25vw"
               />
             </div>
           ))}
