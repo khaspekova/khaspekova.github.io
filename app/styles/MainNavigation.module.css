@@ -1,25 +1,32 @@
-/* Header bar (like marcellozanetta.com, in the site's fonts on white) */
+/* Header: a copy of marcellozanetta.com (measured at 1440px wide):
+   a floating panel 32px from the window edges and 40px from the top,
+   48px high, radius 8, see-through with a strong blur; text 12px mono */
 .header {
   position: sticky;
   top: 0;
   z-index: 999;
   /* stretch to the window edges (.root-layout has 20px side margins) */
-  margin: 0 -20px;
-  /* see-through frosted bar (like marcellozanetta.com): what scrolls under
-     it is blurred, a light white haze keeps the dark text readable */
-  background-color: rgba(255, 255, 255, 0.6);
-  -webkit-backdrop-filter: blur(48px);
-  backdrop-filter: blur(48px);
+  margin: 0 -20px -28px;
+  padding: 40px 32px 8px;
+  pointer-events: none;
 }
 
 .bar {
+  pointer-events: auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  padding: 24px 40px;
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 8px;
+  /* the reference has no tint on its dark site; on white a light haze keeps
+     the text readable over pictures */
+  background-color: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(48px);
+  backdrop-filter: blur(48px);
   font-family: var(--font-geist-mono);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 12px;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--text-main);
@@ -27,67 +34,61 @@
 
 .name {
   justify-self: start;
-  transition: color 0.2s ease;
-}
-
-.name:hover {
-  color: var(--purple-hover);
+  padding-left: 2px;
 }
 
 .clock {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .dot {
+  flex: none;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background-color: #1ed760;
-  box-shadow: 0 0 0 0 rgba(30, 215, 96, 0.5);
-  animation: pulse 2.4s ease-out infinite;
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(30, 215, 96, 0.5);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 6px rgba(30, 215, 96, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot {
-    animation: none;
-  }
+  border-radius: 999px;
+  background-color: #00ff04;
 }
 
 .time {
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
 }
 
+/* each link has 32px of space on both sides (the last one ends at the
+   panel padding), so the gaps between the words are 64px */
 .links {
   grid-column: 3 / 5;
   justify-self: end;
   display: flex;
-  gap: 56px;
-  margin: 0;
+  height: 100%;
+  margin: 0 -32px 0 0;
+}
+
+.links li {
+  display: flex;
 }
 
 .item {
-  color: var(--gray-main);
-  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
 }
 
+.name,
+.item {
+  transition: opacity 0.2s ease;
+}
+
+.name:hover,
 .item:hover {
-  color: var(--purple-hover);
+  opacity: 0.5;
 }
 
-.item.active {
-  color: var(--text-main);
+/* the square menu button, phones only */
+.menuButton {
+  display: none;
 }
 
 /* ---- legacy burger (BurgerButton.tsx still imports these) ---- */
@@ -122,35 +123,55 @@
   transform: translateY(-6px) rotate(-45deg);
 }
 
-@media (max-width: 1024px) {
-  .links {
-    gap: 32px;
-  }
-}
-
-/* phones: name and time on top, links below */
+/* phones (measured at 375px): panel 16px from the edges, name, time and a
+   14px square; the links drop down inside the panel */
 @media (max-width: 768px) {
   .header {
-    margin: 0 -16px;
+    margin: 0 -16px 14px;
+    padding: 16px 16px 8px;
   }
 
   .bar {
-    grid-template-columns: auto auto;
-    justify-content: space-between;
-    row-gap: 12px;
-    padding: 16px;
-    font-size: 12px;
-    line-height: 16px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: 46px;
+    height: auto;
+    padding: 0 16px;
+    column-gap: 36px;
   }
 
-  .clock {
-    justify-self: end;
+  .name {
+    padding-left: 0;
+  }
+
+  .menuButton {
+    display: block;
+    grid-row: 1;
+    grid-column: 3;
+    width: 14px;
+    height: 14px;
+    background-color: var(--text-main);
+    transition: transform 0.3s ease;
+  }
+
+  .open .menuButton {
+    transform: rotate(45deg);
   }
 
   .links {
+    display: none;
     grid-column: 1 / -1;
     justify-self: stretch;
-    justify-content: space-between;
-    gap: 16px;
+    flex-direction: column;
+    height: auto;
+    margin: 0;
+    padding: 8px 0 16px;
+  }
+
+  .open .links {
+    display: flex;
+  }
+
+  .item {
+    padding: 10px 0;
   }
 }

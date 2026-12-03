@@ -8,8 +8,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useScrollContext } from "@/hooks/useScrollContext";
 import { PILL_NAV_ITEMS, PillNavItem } from "@/content/navigation";
 
-// Header bar (like marcellozanetta.com): name on the left, a green dot with
-// the time (Berlin) in the middle, links on the right. Mono, uppercase, white.
+// Header (a copy of the one on marcellozanetta.com, in the site's own font and
+// colours): a floating see-through panel with the name, a green dot with the
+// time (Berlin) and the links. On phones the links open from a square button.
 
 const TIME_ZONE = "Europe/Berlin";
 
@@ -45,8 +46,11 @@ export default function MainNavigation() {
   const { scrollToRef, setActiveSection } = useScrollContext();
   const pathname = usePathname();
   const router = useRouter();
+  // phones: the links are hidden behind the square button
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    setMenuOpen(false);
     if (pathname !== "/") {
       setActiveSection(null);
     }
@@ -57,6 +61,7 @@ export default function MainNavigation() {
   // "Selected works" scrolls to the projects (going home first if needed),
   // Experience and Contact are their own pages
   const goTo = (item: PillNavItem) => {
+    setMenuOpen(false);
     if (item.id !== "works") {
       router.push(item.href);
       return;
@@ -78,7 +83,7 @@ export default function MainNavigation() {
 
   return (
     <header className={classes.header}>
-      <nav className={classes.bar}>
+      <nav className={`${classes.bar} ${menuOpen ? classes.open : ""}`}>
         <Link href="/" className={classes.name}>
           Kristina Khaspekova
         </Link>
@@ -103,6 +108,14 @@ export default function MainNavigation() {
             </li>
           ))}
         </ul>
+
+        <button
+          type="button"
+          className={classes.menuButton}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((v) => !v)}
+        />
       </nav>
     </header>
   );
