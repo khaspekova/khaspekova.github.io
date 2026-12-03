@@ -74,6 +74,8 @@
   }
 
   body {
+    /* full-width pictures use 100vw, which can be a bit wider than the page */
+    overflow-x: clip;
     background-color: var(--white-background);
     color: var(--text-main);
     font-family: var(--font-geist);

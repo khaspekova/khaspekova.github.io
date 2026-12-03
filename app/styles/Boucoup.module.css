@@ -1,0 +1,431 @@
+/* Boucoup case page (Figma node 28:7471, frame 1280px, content 1180px).
+   Pictures are placed in % of their card so they scale with the window. */
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-family: var(--font-geist);
+  color: var(--text-main);
+}
+
+@media (min-width: 769px) {
+  .page {
+    width: calc(100% - 60px);
+  }
+}
+
+/* rhythm: text, 56px, picture, 120px, next text */
+.page > * + * {
+  margin-top: 56px;
+}
+
+.page > :is(.card, .fullBleed) + * {
+  margin-top: 120px;
+}
+
+/* ---- text ---- */
+.text {
+  width: 580px;
+  max-width: 100%;
+}
+
+.heading {
+  font-family: var(--font-geist-mono);
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: var(--font-weight-book);
+  color: var(--gray-main);
+}
+
+.body {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ---- intro ---- */
+.intro {
+  /* 240px from the top of the page in Figma, the header takes 68px */
+  margin-top: 172px;
+}
+
+/* the divider line under the description runs the full 1180px */
+.introTop {
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--gray-divider);
+}
+
+.introTop + .meta {
+  margin-top: 56px;
+}
+
+.introTop .description {
+  max-width: 580px;
+}
+
+.titleLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  color: var(--gray-main);
+  transition: opacity 0.2s ease;
+}
+
+.titleLink:hover {
+  opacity: 0.7;
+}
+
+.titleLink h1 {
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: var(--font-weight-book);
+}
+
+.description {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.meta {
+  display: flex;
+  gap: 20px;
+}
+
+.meta .text {
+  width: 280px;
+}
+
+/* ---- picture cards ---- */
+.card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1180 / 604;
+  border-radius: 10px;
+  background-color: var(--gray-feature-bg);
+  box-shadow: inset 0 0 20px 0 rgba(68, 81, 162, 0.05);
+}
+
+.dark {
+  background: linear-gradient(to bottom, #161329, #2a293c);
+}
+
+.card img,
+.fullBleed img {
+  position: absolute;
+  max-width: none;
+}
+
+.hero {
+  margin-top: 63px !important;
+}
+
+.heroImage {
+  position: absolute;
+  left: 8.025%;
+  top: 10.435%;
+  width: 83.94%;
+  height: 79.24%;
+  overflow: hidden;
+}
+
+.heroImage img {
+  left: 0;
+  top: -13.56%;
+  width: 100%;
+  height: 113.56%;
+}
+
+/* four themes: in Figma the row is a bit wider than the card, so the
+   phones on the sides are cut off */
+.themesTrack {
+  position: absolute;
+  left: 50%;
+  top: 24.503%;
+  width: 106.877%;
+  height: 50.993%;
+  transform: translateX(-50%);
+}
+
+.theme1,
+.theme2,
+.theme3,
+.theme4 {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.theme1 {
+  left: 0;
+  width: 18.475%;
+}
+
+.theme2 {
+  left: 22.949%;
+  width: 24.699%;
+}
+
+.theme3 {
+  left: 52.162%;
+  width: 24.699%;
+}
+
+.theme4 {
+  left: 81.513%;
+  width: 18.475%;
+}
+
+.theme1 img,
+.theme4 img {
+  top: 0;
+  width: 133.69%;
+  height: 100%;
+}
+
+.theme1 img {
+  left: -33.58%;
+}
+
+.theme4 img {
+  left: -0.1%;
+}
+
+.theme2 img,
+.theme3 img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* registration screens */
+.reg1,
+.reg2,
+.reg3,
+.reg4,
+.reg5 {
+  position: absolute;
+  top: 14.901%;
+  width: 16.823%;
+  height: 70.364%;
+  overflow: hidden;
+  box-shadow: 0 0 2px 0 var(--gray-menu);
+}
+
+.reg1 {
+  left: 4.501%;
+}
+
+.reg2 {
+  left: 23.159%;
+  width: 16.9%;
+}
+
+.reg3 {
+  left: 41.741%;
+}
+
+.reg4 {
+  left: 60.247%;
+}
+
+.reg5 {
+  left: 78.676%;
+}
+
+.registration img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.registration .reg2 img {
+  inset: auto;
+  top: 0;
+  left: -0.96%;
+  width: 101.91%;
+  height: 100.85%;
+}
+
+/* admin panel */
+.admin {
+  aspect-ratio: 1180 / 743;
+}
+
+.adminLogin,
+.adminTransfers,
+.adminReporting {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 0 2px 0 var(--gray-menu);
+}
+
+.adminLogin {
+  left: 2.797%;
+  top: 9.301%;
+  width: 81.78%;
+  height: 81.157%;
+  border-radius: 6px;
+}
+
+.adminTransfers,
+.adminReporting {
+  left: 60.085%;
+  width: 37.119%;
+  height: 36.878%;
+  border-radius: 4px;
+}
+
+.adminTransfers {
+  top: 11.454%;
+}
+
+.adminReporting {
+  top: 51.427%;
+}
+
+.admin img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- full-width pictures ---- */
+.fullBleed {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.band {
+  aspect-ratio: 1296 / 654;
+  background-color: #f1f8fc;
+}
+
+/* the user flow sits in the band, 1170px of its 1296px, a bit left of centre */
+.userFlow {
+  position: absolute;
+  left: 3.472%;
+  top: 0;
+  width: 90.278%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.userFlow img {
+  left: 0;
+  top: -0.04%;
+  width: 100%;
+  height: 100.68%;
+}
+
+.parentFlow {
+  aspect-ratio: 1296 / 781;
+}
+
+.parentFlow img {
+  left: -4.44%;
+  top: -1.29%;
+  width: 105.08%;
+  height: 102.09%;
+}
+
+/* ---- outcome: text and the phone cut-out ---- */
+.outcome {
+  display: grid;
+  grid-template-columns: 580px 1fr;
+  align-items: start;
+  margin-top: 85px !important;
+  /* the footer is 80px below; in Figma it is 88px */
+  margin-bottom: 8px;
+}
+
+.outcome .text {
+  margin-top: 168px;
+}
+
+.outcomePhone {
+  position: relative;
+  width: 433.804px;
+  height: 564.613px;
+  margin-left: 101px;
+  overflow: hidden;
+  -webkit-mask: url("/images/boucoup/v2/outcome-mask.svg") no-repeat;
+  mask: url("/images/boucoup/v2/outcome-mask.svg") no-repeat;
+  -webkit-mask-size: 463.837px 614px;
+  mask-size: 463.837px 614px;
+  -webkit-mask-position: -13.014px -36.706px;
+  mask-position: -13.014px -36.706px;
+}
+
+.outcomePhone img {
+  position: absolute;
+  max-width: none;
+  left: -215.08%;
+  top: -28.96%;
+  width: 315.08%;
+  height: 128.96%;
+}
+
+@media (max-width: 1180px) {
+  .outcome {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+  }
+
+  .outcomePhone {
+    margin-left: 0;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 768px) {
+  .page > :is(.card, .fullBleed) + * {
+    margin-top: 80px;
+  }
+
+  .page > * + * {
+    margin-top: 32px;
+  }
+
+  .intro {
+    margin-top: 64px;
+  }
+
+  .hero {
+    margin-top: 40px !important;
+  }
+
+  .meta .text {
+    flex: 1;
+  }
+
+  .card {
+    border-radius: 8px;
+  }
+
+  .outcome {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 80px !important;
+  }
+
+  .outcome .text {
+    margin-top: 0;
+  }
+
+  .outcomePhone {
+    margin: 24px auto 0;
+    zoom: 0.75;
+  }
+}
