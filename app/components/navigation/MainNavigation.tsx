@@ -45,21 +45,12 @@ export default function MainNavigation() {
   const { scrollToRef, setActiveSection } = useScrollContext();
   const pathname = usePathname();
   const router = useRouter();
-  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     if (pathname !== "/") {
       setActiveSection(null);
     }
   }, [pathname, setActiveSection]);
-
-  // a thin line under the bar once it floats over content
-  useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const path = pathname.replace(/\/$/, "") || "/";
 
@@ -86,7 +77,7 @@ export default function MainNavigation() {
     item.id === "works" ? path === "/" : path === item.href;
 
   return (
-    <header className={`${classes.header} ${isScrolled ? classes.scrolled : ""}`}>
+    <header className={classes.header}>
       <nav className={classes.bar}>
         <Link href="/" className={classes.name}>
           Kristina Khaspekova

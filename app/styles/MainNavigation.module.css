@@ -5,13 +5,11 @@
   z-index: 999;
   /* stretch to the window edges (.root-layout has 20px side margins) */
   margin: 0 -20px;
-  background-color: var(--white-background);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease;
-}
-
-.header.scrolled {
-  border-bottom-color: var(--gray-divider);
+  /* see-through frosted bar (like marcellozanetta.com): what scrolls under
+     it is blurred, a light white haze keeps the dark text readable */
+  background-color: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(48px);
+  backdrop-filter: blur(48px);
 }
 
 .bar {
