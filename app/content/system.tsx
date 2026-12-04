@@ -1,128 +1,114 @@
-import classes from "@/styles/contentClasses.module.css";
+// Design system case page texts (Figma node 131:5230, 2026 redesign).
+// A text block is a grey mono heading and lines of body text;
+// **text** inside a line is shown in semibold.
 
-export const TABLE_CONTENT = [
-  "Mobile & Web system",
-  "UI design, accessibility, usability testing, design system",
-  "Product Manager, Engineering team, UX Copywriter",
-  `During the strategic planning phase of the Boucoup project, I identified a critical 
-  need for a scalable design foundation. The project requirements revealed that 
-  success would depend on creating an intuitive, adaptable design system capable 
-  of supporting white-label customization while maintaining seamless 
-  design-to-code consistency.`,
-];
+import type { TextBlock } from "@/content/boucoup";
 
-export const SECTIONS = [
-  {
-    rows: [
-      {
-        title: "Building a design system",
-        paragraph: ["Creating a simple yet impactful design system"],
-      },
-    ],
+export const INTRO = {
+  title: "Design system",
+  description:
+    "is the system behind Boucoup: one set of components that every credit union's brand runs on, on mobile and web. I built it while the product was being built, so the system and the screens grew up together.",
+};
+
+export const ROLE: TextBlock = {
+  title: "Role",
+  lines: ["Lead designer: UI, accessibility, usability testing, design system."],
+};
+
+export const TEAM: TextBlock = {
+  title: "Team",
+  lines: ["Product Manager, Engineering team,", "UX Copywriter"],
+};
+
+export const PROBLEM: TextBlock = {
+  title: "The problem",
+  lines: [
+    "Every client wanted Boucoup to look like their own bank. Engineering wanted to build each screen once. Both were right, and the deadline didn't leave room for two versions of anything. The system had to exist before the screens that needed it.",
+  ],
+};
+
+export const LOOKING: TextBlock = {
+  title: "Looking around",
+  lines: [
+    "I started where most people do: Shopify, Apple, Google. Great ideas, enormous scope, built for organizations many times our size. **We didn't need a bigger system. We needed one a small team could keep alive.**",
+  ],
+};
+
+export const ATOMS: TextBlock = {
+  title: "Atoms first",
+  lines: [
+    "Atomic Design gave me the structure. Instead of drawing a new component every time a screen asked for one, I built from the smallest parts up: colors and type, then buttons and inputs, then cards and whole sections.",
+  ],
+};
+
+export const SIMPLE: TextBlock = {
+  title: "Simple on purpose",
+  lines: [
+    "Boucoup is heavy on content: balances, transactions, goals. So the visual layer stays quiet. **For a new product, familiar beats impressive.** People should recognize the patterns, not stop to admire them.",
+  ],
+};
+
+export const ACCESSIBILITY: TextBlock = {
+  title: "Accessibility",
+  lines: [
+    "Accessibility sat entirely with design, so it went into the components themselves. Contrast, readability and navigation were checked against WCAG before a component entered the library, not after a screen shipped.",
+  ],
+};
+
+export const HANDOFF: TextBlock = {
+  title: "Handoff",
+  lines: [
+    "Handoff was where things got lost. I teamed up with a front-end developer, and we put tokens, CSS classes and code snippets straight into the Figma file. **The best handoff is the one that needs no explaining.**",
+  ],
+};
+
+export const OUTCOME: TextBlock = {
+  title: "Outcome",
+  lines: [
+    "Engineers spent less time coding new components, handoff needed less explaining, and QA had less back and forth. The coded product finally looked like the designs, and every white-label brand runs on the same system.",
+  ],
+};
+
+const DIR = "/images/system/v2";
+
+export const HERO_IMAGE = {
+  src: `${DIR}/hero.png`,
+  width: 4096,
+  height: 2305,
+  alt: "Boucoup components: cards, inputs, buttons and screens",
+};
+
+export const CHECKLIST_IMAGE = {
+  src: `${DIR}/checklist.png`,
+  width: 3916,
+  height: 2212,
+  alt: "Design system checklist",
+};
+
+export const GUIDELINES_IMAGE = {
+  src: `${DIR}/guidelines.png`,
+  width: 4096,
+  height: 2384,
+  alt: "Illustration guidelines",
+};
+
+// the style board: app screen, type scale, colours and icons
+export const BOARD = {
+  appScreen: {
+    src: `${DIR}/app-screen.png`,
+    width: 380,
+    height: 808,
+    alt: "Teen app home screen",
   },
-  {
-    rows: [
-      {
-        title: "Challenge",
-        paragraph: [
-          `The roadmap analysis highlighted the necessity for a design system that could serve dual purposes: delivering exceptional user experience while providing the flexibility required for white-label product variations. Adding complexity to this challenge was the tight timeline—the design system needed to be built rapidly to support the project's accelerated development schedule.`,
-        ],
-      },
-      {
-        title: "Solution",
-        paragraph: [
-          `I developed a comprehensive design system that prioritized user-friendliness and adaptability, ensuring that design specifications translated directly into development implementation. This approach eliminated the typical disconnect between design vision and final product execution.
-          Wins:`,
-        ],
-        list: [
-          "Less time spent on coding new components",
-          "Less back and forth during QA",
-          "Coded design is a lot more consistent",
-          "Handoff is a lot more efficient (less explanation needed to describe elements)",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/system/solution.webp",
-      width: 5120,
-      height: 2880,
-      containerClassName: classes.systemSolutionImageContainer,
-      isPriorityImage: true,
-      isFullWidth: true,
-    },
-  },
-  {
-    rows: [
-      {
-        title: "Keeping it simple yet scalable",
-        paragraph: [
-          `Given the content-heavy nature of the platform, I designed a restrained visual system. For a new product, my priority was reducing friction through consistent, familiar patterns rather than bold visual statements — letting users focus on their tasks, not the interface.`,
-        ],
-      },
-      {
-        title: "Design System Journey |",
-        paragraph: [
-          `I studied industry-leading design systems from Shopify, Apple, and Google, drawing inspiration from their approaches to scalability and consistency. While these systems provided valuable insights, their complexity and enterprise scope made them challenging to adapt for smaller-scale projects.`,
-        ],
-      },
-    ],
-    image: {
-      src: "/images/system/guidelines.webp",
-      containerClassName: classes.systemJourneyOneImageContainer,
-      width: 5120,
-      height: 3312,
-      isFullWidth: true,
-    },
-  },
-  {
-    rows: [
-      {
-        title: "Design System Journey ||",
-        paragraph: [
-          `The breakthrough came when I discovered Atomic Design principles. This methodology provided the organizational framework I needed, teaching me to think hierarchically about design components — from basic atoms to complex organisms. By applying these principles, I transformed my approach from ad-hoc component creation to systematic, scalable design architecture.`,
-        ],
-      },
-      {
-        title: "Accessibility",
-        paragraph: [
-          `Accessibility is a big topic of conversation actually, especially considering it's entirely on the design side.`,
-        ],
-        list: [
-          "Designing components taking into WCAG principles,",
-          "I checked contrast, readability, and navigation.",
-          "Using semantic markup and correct HTML elements.",
-        ],
-      },
-    ],
-    image: {
-      src: "/images/system/checklist.webp",
-      containerClassName: classes.systemJourneyTwoImageContainer,
-      width: 5100,
-      height: 2936,
-      isFullWidth: true,
-    },
-  },
-  {
-    rows: [
-      {
-        title: "Delivering",
-        paragraph: [
-          `I noticed our design-to-development handoff was causing delays and misunderstandings.I  need provide tokens and variables. I got a front-end dev to collaborate with me. With her help, we could included tokens, CSS class, and code snippets directly to the Figma file. `,
-        ],
-      },
-      {
-        title: "Impact",
-        paragraph: [
-          `The resulting design system became the foundation for consistent, scalable product development, enabling efficient white-label customization while maintaining design integrity across all implementations. This systematic approach now informs all my design system work, ensuring both efficiency and scalability.`,
-        ],
-      },
-    ],
-    image: {
-      src: "/images/system/final.webp",
-      containerClassName: classes.systemImpactImageContainer,
-      width: 5120,
-      height: 2880,
-      isFullWidth: true,
-    },
-  },
-];
+  menu: { src: `${DIR}/menu.png`, width: 472, height: 470, alt: "Menu" },
+  iconKey: `${DIR}/icon-key.png`,
+  iconPhone: `${DIR}/icon-phone.png`,
+  iconSms: `${DIR}/icon-sms.png`,
+  iconGa: `${DIR}/icon-ga.svg`,
+  type: [
+    { name: "H1", size: "32px", height: "44px", weight: "900" },
+    { name: "H2", size: "28px", height: "36px", weight: "900" },
+    { name: "Bold Header", size: "18px", height: "26px", weight: "Bold" },
+    { name: "Overline Bold", size: "12px", height: "18px", weight: "Bold" },
+  ],
+};

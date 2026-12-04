@@ -1,0 +1,380 @@
+/* Design system case page (Figma node 131:5230). The shared layout (page,
+   text, cards, full-width blocks) comes from Boucoup.module.css; this file
+   holds what is only on this page. Pictures are placed in % of their card. */
+
+.title {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: var(--font-weight-book);
+  color: var(--gray-main);
+}
+
+.body strong {
+  font-weight: 600;
+}
+
+/* ---- spacing that differs from the usual rhythm (Figma) ---- */
+.hero {
+  margin-top: 132px !important;
+}
+
+.afterText {
+  margin-top: 120px !important;
+}
+
+.board {
+  margin-top: 59px !important;
+}
+
+.board + * {
+  margin-top: 143px !important;
+}
+
+/* ---- hero: the picture is a bit taller than the card ---- */
+.hero img {
+  left: 0;
+  top: -4.967%;
+  width: 100%;
+  height: 109.934%;
+  object-fit: cover;
+}
+
+/* ---- grey band with the checklist (1282 x 604 in Figma) ---- */
+.band {
+  aspect-ratio: 1282 / 604;
+  border-radius: 10px;
+  background-color: var(--gray-feature-bg);
+  box-shadow: inset 0 0 20px 0 rgba(68, 81, 162, 0.05);
+}
+
+.checklist {
+  position: absolute;
+  left: 13.145%;
+  top: 4.967%;
+  width: 73.664%;
+  height: 90.066%;
+}
+
+.checklist img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- grey card with the illustration guidelines ---- */
+.guidelines {
+  position: absolute;
+  left: 11.972%;
+  top: 4.967%;
+  width: 75.95%;
+  height: 90.066%;
+  overflow: hidden;
+}
+
+.guidelines img {
+  left: -0.01%;
+  top: 0;
+  width: 104.29%;
+  height: 100%;
+}
+
+/* ---- style board (1296 x 728.4 in Figma); sizes inside are in % of its
+   width (cqw), so the text scales with the picture ---- */
+.boardInner {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+
+.board {
+  aspect-ratio: 1296 / 728.431;
+  background-color: #cacfd9;
+}
+
+.boardInner > * {
+  position: absolute;
+}
+
+.appScreen {
+  left: 13.895%;
+  top: 8.056%;
+  width: 22.17%;
+  height: 83.89%;
+  box-shadow:
+    0 1.249cqw 2.498cqw -0.312cqw rgba(12, 12, 13, 0.1),
+    0 0.312cqw 0.312cqw -0.312cqw rgba(12, 12, 13, 0.05);
+}
+
+.appScreen img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cream,
+.blue {
+  left: 49.961%;
+  width: 31.226%;
+}
+
+.cream {
+  top: 0;
+  height: 66.944%;
+  background-color: #fffaf5;
+}
+
+.blue {
+  top: 66.944%;
+  height: 33.056%;
+  background-color: #2e73e2;
+}
+
+.light,
+.white,
+.black {
+  left: 81.187%;
+  width: 18.813%;
+}
+
+.light {
+  top: 0;
+  height: 33.889%;
+  background-color: #e9e7ea;
+}
+
+.white {
+  top: 33.889%;
+  height: 33.056%;
+  background-color: #fff;
+}
+
+.black {
+  top: 66.944%;
+  height: 33.056%;
+  background-color: #101010;
+}
+
+/* type scale */
+.type1,
+.type2,
+.type3,
+.type4 {
+  position: absolute;
+  font-family: "Nunito", sans-serif;
+  color: #101010;
+  white-space: nowrap;
+}
+
+.type1 {
+  left: 52.849%;
+  top: 5%;
+  font-size: 2.498cqw;
+  line-height: 3.435cqw;
+  font-weight: 800;
+  letter-spacing: 0.078cqw;
+}
+
+.type2 {
+  left: 53.084%;
+  top: 20.139%;
+  font-size: 2.186cqw;
+  line-height: 2.81cqw;
+  font-weight: 800;
+  letter-spacing: 0.078cqw;
+}
+
+.type3 {
+  left: 53.084%;
+  top: 35.278%;
+  font-size: 1.405cqw;
+  line-height: 2.03cqw;
+  font-weight: 700;
+  letter-spacing: 0.0078cqw;
+}
+
+.type4 {
+  left: 52.927%;
+  top: 50.417%;
+  font-size: 0.937cqw;
+  line-height: 1.405cqw;
+  font-weight: 700;
+  letter-spacing: 0.039cqw;
+}
+
+.spec {
+  position: absolute;
+  left: 66.12%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.312cqw;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.093cqw;
+  line-height: 1.561cqw;
+  color: #797676;
+  white-space: nowrap;
+}
+
+.spec1 {
+  top: 5%;
+}
+
+.spec2 {
+  top: 20.139%;
+}
+
+.spec3 {
+  top: 35.278%;
+}
+
+.spec4 {
+  top: 50.417%;
+}
+
+.menu {
+  left: 83.06%;
+  top: 2.917%;
+  width: 15.613%;
+  height: 27.639%;
+  overflow: hidden;
+  border-radius: 0.781cqw;
+}
+
+.menu img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* colour labels */
+.label {
+  top: 70.278%;
+  width: 10.07%;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.093cqw;
+  color: #fff;
+}
+
+.labelName {
+  font-size: 1.327cqw;
+  font-weight: 700;
+}
+
+.labelBlue {
+  left: 51.835%;
+}
+
+.labelBlack {
+  left: 83.06%;
+}
+
+/* app icons: a white rounded square with the picture multiplied on it */
+.icon {
+  width: 4.996%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 20.31%;
+  background-color: #fff;
+  isolation: isolate;
+}
+
+.icon > * {
+  position: absolute;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.icon img {
+  position: absolute;
+  max-width: none;
+}
+
+.iconCall,
+.iconGa {
+  left: 84.934%;
+}
+
+.iconMessage,
+.iconQuestions {
+  left: 91.335%;
+}
+
+.iconCall,
+.iconMessage {
+  top: 40.278%;
+}
+
+.iconGa,
+.iconQuestions {
+  top: 51.667%;
+}
+
+.icon img.iconFill {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: bottom;
+}
+
+.keyFull {
+  inset: 0;
+}
+
+.keyFull img {
+  left: -15.37%;
+  top: -13.1%;
+  width: 128.07%;
+  height: 130.48%;
+}
+
+.keyCrop {
+  inset: 12.5% 7.81% 12.5% 6.25%;
+}
+
+.keyCrop img {
+  left: -388.36%;
+  top: -34.14%;
+  width: 2300.12%;
+  height: 173.98%;
+}
+
+.icon > .gaWrap {
+  inset: 12.5%;
+  overflow: visible;
+  mix-blend-mode: normal;
+}
+
+.gaWrap img {
+  left: -16.92%;
+  top: -3.42%;
+  width: 145.26%;
+  height: 140.75%;
+}
+
+/* ---- phones ---- */
+@media (max-width: 768px) {
+  .hero {
+    margin-top: 40px !important;
+  }
+
+  .afterText {
+    margin-top: 80px !important;
+  }
+
+  .board {
+    margin-top: 32px !important;
+  }
+
+  .board + * {
+    margin-top: 80px !important;
+  }
+
+  .band {
+    border-radius: 0;
+  }
+}
