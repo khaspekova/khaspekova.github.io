@@ -80,6 +80,8 @@
 .image {
   position: relative;
   display: block;
+  /* sizes inside (the palette puzzle) are in % of the card width */
+  container-type: inline-size;
   overflow: hidden;
   border-radius: 10px;
   aspect-ratio: 880 / 570;
@@ -119,7 +121,7 @@
    242×490 in the 880×570 card). The recording is a bit narrower than the
    phone, so it is as tall as the phone and centred on it. Its corners are
    cut along the phone's rounded edge so the dark background of the
-   recording is not seen; luminosity blend as in Figma. */
+   recording is not seen. */
 .image video.phoneVideo {
   position: absolute;
   top: 6.968%;
@@ -129,8 +131,18 @@
   aspect-ratio: 540 / 1120;
   object-fit: cover;
   clip-path: inset(0.45% round 17% / 8.2%);
-  mix-blend-mode: luminosity;
+  /* grey like the rest of the picture (the phone under it is grey, so this
+     looks the same as the luminosity blend in Figma); on hover only the
+     video gets its colours back, the laptop stays grey */
+  filter: grayscale(1);
+  transition: filter 0.4s ease;
   pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .image:hover video.phoneVideo {
+    filter: none;
+  }
 }
 
 /* colour copies of the phones and screens over the grey picture (see

@@ -9,6 +9,7 @@ import classes from "@/styles/HomeItem.module.css";
 import { HomeSection } from "@/content/home";
 import { useCursorContext } from "@/hooks/useCursorContext";
 import ScrambleText from "@/components/UI/ScrambleText";
+import PalettePuzzle from "@/components/PalettePuzzle";
 
 // second-level headings decode faster than the page headings; the grey part
 // starts once the first part is done, so the letters run on left to right
@@ -87,6 +88,7 @@ export default function HomeItem({
         top: layer.top,
         width: layer.width,
         height: layer.height ?? "auto",
+        borderRadius: layer.radius,
       }}
     />
   ));
@@ -177,6 +179,7 @@ export default function HomeItem({
         >
           {image}
           {hoverLayers}
+          {img.palette && <PalettePuzzle />}
           {video}
           {badge}
         </Link>
@@ -190,6 +193,7 @@ export default function HomeItem({
         >
           {image}
           {hoverLayers}
+          {img.palette && <PalettePuzzle />}
           {video}
           {badge}
         </div>

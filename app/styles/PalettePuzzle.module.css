@@ -1,0 +1,66 @@
+/* colour palette puzzle on the Design System card (see PalettePuzzle.tsx).
+   The card (.image in HomeItem) is the size container, so 1cqw = 1% of the
+   card width; Figma px are 880 wide: 1px = 0.1136cqw */
+.palette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: luminosity;
+  /* the blend switches half way through, while the tiles fly in */
+  transition: mix-blend-mode 0.5s allow-discrete;
+}
+
+.tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* padding 6 8 5 */
+  padding: 0.682cqw 0.909cqw 0.568cqw;
+  border-radius: 0.909cqw;
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-geist);
+  font-weight: 400;
+  white-space: nowrap;
+  transform: var(--scatter);
+  transition: transform 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) var(--delay);
+}
+
+.dark {
+  color: #101010;
+}
+
+/* label and hex: 7.5px / 10px */
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.852cqw;
+  line-height: 1.136cqw;
+}
+
+/* shade number: 17px / 19px */
+.shade {
+  font-size: 1.932cqw;
+  line-height: 2.159cqw;
+}
+
+/* hovered (or focused) card: the pieces fall into place */
+:hover > .palette,
+:focus-visible > .palette {
+  mix-blend-mode: normal;
+}
+
+:hover > .palette .tile,
+:focus-visible > .palette .tile {
+  transform: none;
+}
+
+/* phones have no hover, and some people turn motion off: there the palette
+   is simply put together */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .tile {
+    transform: none;
+    transition: none;
+  }
+}

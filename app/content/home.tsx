@@ -15,6 +15,8 @@ export interface HoverLayer {
   width: string;
   /** only when the picture has to be cropped to its box */
   height?: string;
+  /** corner rounding, when it is not the usual 10px */
+  radius?: string;
 }
 
 export interface HomeSection {
@@ -33,6 +35,8 @@ export interface HomeSection {
     /** parts of the picture in colour, shown over the grey picture on
      * hover; positions in % of the 880×570 card (from Figma) */
     hoverLayers?: HoverLayer[];
+    /** the colour palette puzzle on top (Design System card) */
+    palette?: boolean;
   };
   /** case page; without it the image is not a link */
   href?: string;
@@ -116,16 +120,9 @@ export const HOME_SECTIONS: HomeSection[] = [
     description:
       "During the strategic planning phase of the Boucoup project, I identified a critical need for a scalable design foundation. The project requirements revealed that success would depend on creating an intuitive, adaptable design system capable of supporting white-label customization while maintaining seamless design-to-code consistency.",
     img: {
-      src: "/images/home/project_system.jpg",
-      // Figma 1:101
-      hoverLayers: [
-        {
-          src: "/images/home/system-color.png",
-          left: "15.8%",
-          top: "13.589%",
-          width: "68.468%",
-        },
-      ],
+      // background only; the palette on it is PalettePuzzle (Figma 1:97)
+      src: "/images/home/system-bg.jpg",
+      palette: true,
     },
   },
   {
@@ -152,6 +149,8 @@ export const HOME_SECTIONS: HomeSection[] = [
           left: "11.023%",
           top: "10.175%",
           width: "38.409%",
+          // 59px of the 880px card, so it scales with the card
+          radius: "6.705cqw",
         },
       ],
     },
