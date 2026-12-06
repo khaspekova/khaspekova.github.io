@@ -8,6 +8,15 @@ export const PROJECT_FILTERS: { id: ProjectCategory | "all"; title: string }[] =
     { id: "design-system", title: "Design System" },
   ];
 
+export interface HoverLayer {
+  src: string;
+  left: string;
+  top: string;
+  width: string;
+  /** only when the picture has to be cropped to its box */
+  height?: string;
+}
+
 export interface HomeSection {
   /** product name, e.g. "Mobile App" */
   title: string;
@@ -21,6 +30,9 @@ export interface HomeSection {
     isPriorityImage?: boolean;
     /** a looping video on top of the phone in the picture */
     video?: { src: string; poster: string };
+    /** parts of the picture in colour, shown over the grey picture on
+     * hover; positions in % of the 880×570 card (from Figma) */
+    hoverLayers?: HoverLayer[];
   };
   /** case page; without it the image is not a link */
   href?: string;
@@ -60,7 +72,18 @@ export const HOME_SECTIONS: HomeSection[] = [
       "Boucoup is a white-label platform that lets credit unions and banks offer their own mobile app, where parents teach teens how to manage money. I led design end to end, taking the product from its first MVP to a full platform. The launch lifted user engagement by 20%, and new features reached 34% adoption in their first week.",
     externalUrl: "https://www.bankingon.io/boucoup",
     externalLabel: "bankingon.io",
-    img: { src: "/images/home/project_boucoup.jpg" },
+    img: {
+      src: "/images/home/project_boucoup.jpg",
+      // Figma 1:61
+      hoverLayers: [
+        {
+          src: "/images/home/boucoup-phone-color.png",
+          left: "30.774%",
+          top: "6.147%",
+          width: "38.576%",
+        },
+      ],
+    },
   },
   {
     title: "Saving feature",
@@ -72,7 +95,18 @@ export const HOME_SECTIONS: HomeSection[] = [
     externalUrl:
       "https://apps.apple.com/us/app/affinity-plus-youth-banking/id6472478242",
     externalLabel: "yth banking app",
-    img: { src: "/images/home/project_saving.jpg" },
+    img: {
+      src: "/images/home/project_saving.jpg",
+      // Figma 1:81
+      hoverLayers: [
+        {
+          src: "/images/home/saving-phone-color.png",
+          left: "30.791%",
+          top: "7.833%",
+          width: "38.542%",
+        },
+      ],
+    },
   },
   {
     title: "Design System",
@@ -81,7 +115,18 @@ export const HOME_SECTIONS: HomeSection[] = [
     categories: ["design-system"],
     description:
       "During the strategic planning phase of the Boucoup project, I identified a critical need for a scalable design foundation. The project requirements revealed that success would depend on creating an intuitive, adaptable design system capable of supporting white-label customization while maintaining seamless design-to-code consistency.",
-    img: { src: "/images/home/project_system.jpg" },
+    img: {
+      src: "/images/home/project_system.jpg",
+      // Figma 1:101
+      hoverLayers: [
+        {
+          src: "/images/home/system-color.png",
+          left: "15.8%",
+          top: "13.589%",
+          width: "68.468%",
+        },
+      ],
+    },
   },
   {
     title: "Mobile and Web app",
@@ -92,6 +137,23 @@ export const HOME_SECTIONS: HomeSection[] = [
     externalUrl: "https://apps.apple.com/us/app/lebard/id6748703164",
     externalLabel: "lebard.ai",
     cursorText: "coming soon",
-    img: { src: "/images/home/project_lebard.jpg" },
+    img: {
+      src: "/images/home/project_lebard.jpg",
+      // Figma 1:121 (iPad) and 5:5730 (phone, on top)
+      hoverLayers: [
+        {
+          src: "/images/home/lebard-ipad-color.png",
+          left: "27.368%",
+          top: "4.914%",
+          width: "65.731%",
+        },
+        {
+          src: "/images/home/lebard-phone-color.jpg",
+          left: "11.023%",
+          top: "10.175%",
+          width: "38.409%",
+        },
+      ],
+    },
   },
 ];

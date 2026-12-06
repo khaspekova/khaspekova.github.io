@@ -12,7 +12,7 @@ import {
   ATOMS,
   BOARD,
   CHECKLIST_IMAGE,
-  GUIDELINES_IMAGE,
+  COLLAGE_IMAGE,
   HANDOFF,
   HERO_IMAGE,
   INTRO,
@@ -22,6 +22,7 @@ import {
   ROLE,
   SIMPLE,
   TEAM,
+  TOKENS_IMAGE,
 } from "@/content/system";
 
 // Design system case page (Figma node 131:5230). Same layout as Boucoup:
@@ -108,19 +109,24 @@ export default function DesignSystem() {
         </div>
       </div>
 
-      <div className={base.textGroup}>
-        <Text {...ATOMS} />
-        <Text {...SIMPLE} />
+      <Text {...ATOMS} />
+      {/* token chain diagram on white */}
+      <div className={classes.tokens}>
+        <Image
+          {...TOKENS_IMAGE}
+          alt={TOKENS_IMAGE.alt}
+          sizes="(max-width: 1280px) 92vw, 1182px"
+        />
       </div>
-      {/* grey card with the illustration guidelines */}
-      <div className={`${base.card} ${classes.guidelinesCard}`}>
-        <div className={classes.guidelines}>
-          <Image
-            {...GUIDELINES_IMAGE}
-            alt={GUIDELINES_IMAGE.alt}
-            sizes="(max-width: 1280px) 72vw, 935px"
-          />
-        </div>
+
+      <Text {...SIMPLE} />
+      {/* six coloured tiles with parts of the system */}
+      <div className={`${base.card} ${classes.collage}`}>
+        <Image
+          {...COLLAGE_IMAGE}
+          alt={COLLAGE_IMAGE.alt}
+          sizes="(max-width: 1280px) 92vw, 1181px"
+        />
       </div>
 
       <Text {...ACCESSIBILITY} />

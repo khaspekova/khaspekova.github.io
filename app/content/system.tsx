@@ -92,6 +92,23 @@ export const GUIDELINES_IMAGE = {
   alt: "Illustration guidelines",
 };
 
+// token chain: value → primitive → semantic → component (Figma 155:46440)
+export const TOKENS_IMAGE = {
+  src: `${DIR}/tokens.png`,
+  width: 3759,
+  height: 1558,
+  alt: "Design tokens: value, primitive, semantic and component-specific tokens",
+};
+
+// six tiles: cards, styles, icons, breakpoints, colour tokens, illustration
+// style (Figma 155:46075)
+export const COLLAGE_IMAGE = {
+  src: `${DIR}/collage.png`,
+  width: 2480,
+  height: 1208,
+  alt: "Parts of the system: cards, styles, icons, breakpoints, colour tokens and illustration style",
+};
+
 // the style board: app screen, type scale, colours and icons
 export const BOARD = {
   appScreen: {

@@ -65,21 +65,33 @@
   object-fit: cover;
 }
 
-/* ---- grey card with the illustration guidelines ---- */
-.guidelines {
-  position: absolute;
-  left: 11.972%;
-  top: 4.967%;
-  width: 75.95%;
-  height: 90.066%;
-  overflow: hidden;
+/* ---- token chain (1182 x 489 in Figma, starts 25px left of the text) ---- */
+.tokens {
+  margin-top: 42px !important;
+  margin-left: -2.119%;
+  width: 100.169%;
 }
 
-.guidelines img {
-  left: -0.01%;
-  top: 0;
-  width: 104.29%;
+.tokens + * {
+  margin-top: 87px !important;
+}
+
+.tokens img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- six tiles (1181 x 575 in Figma) ---- */
+.collage {
+  aspect-ratio: 1181 / 575;
+}
+
+.collage img {
+  inset: 0;
+  width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 /* ---- style board (1296 x 728.4 in Figma); sizes inside are in % of its
@@ -376,5 +388,15 @@
 
   .band {
     border-radius: 0;
+  }
+
+  .tokens {
+    margin-top: 32px !important;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .tokens + * {
+    margin-top: 64px !important;
   }
 }

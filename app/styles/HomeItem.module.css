@@ -133,6 +133,23 @@
   pointer-events: none;
 }
 
+/* colour copies of the phones and screens over the grey picture (see
+   HomeItem.tsx); positions come from content/home.tsx. Hidden until the
+   card is hovered, then they fade in. */
+.image img.hoverLayer {
+  position: absolute;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .image:hover img.hoverLayer {
+    opacity: 1;
+  }
+}
+
 /* "coming soon" badge for phones (see HomeItem.tsx). Hidden on computers,
    where the cursor shows the same words */
 .badge {

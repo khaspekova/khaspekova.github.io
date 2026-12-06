@@ -71,6 +71,26 @@ export default function HomeItem({
     />
   );
 
+  // the picture is grey (luminosity, as in Figma); on hover its phones and
+  // screens get their colours back: colour copies of them fade in on top
+  const hoverLayers = img.hoverLayers?.map((layer) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      key={layer.src}
+      className={classes.hoverLayer}
+      src={layer.src}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      style={{
+        left: layer.left,
+        top: layer.top,
+        width: layer.width,
+        height: layer.height ?? "auto",
+      }}
+    />
+  ));
+
   // a screen recording of the app, put exactly over the phone in the picture
   const video = img.video && (
     <video
@@ -156,6 +176,7 @@ export default function HomeItem({
           {...imageHoverProps}
         >
           {image}
+          {hoverLayers}
           {video}
           {badge}
         </Link>
@@ -168,6 +189,7 @@ export default function HomeItem({
           {...imageHoverProps}
         >
           {image}
+          {hoverLayers}
           {video}
           {badge}
         </div>
