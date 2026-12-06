@@ -71,6 +71,21 @@ export default function HomeItem({
     />
   );
 
+  // a screen recording of the app, put exactly over the phone in the picture
+  const video = img.video && (
+    <video
+      className={classes.phoneVideo}
+      src={img.video.src}
+      poster={img.video.poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-hidden="true"
+    />
+  );
+
   const imageHoverProps = cursorText
     ? {
         onMouseEnter: () => setCursorText(cursorText),
@@ -141,6 +156,7 @@ export default function HomeItem({
           {...imageHoverProps}
         >
           {image}
+          {video}
           {badge}
         </Link>
       ) : (
@@ -152,6 +168,7 @@ export default function HomeItem({
           {...imageHoverProps}
         >
           {image}
+          {video}
           {badge}
         </div>
       )}

@@ -115,6 +115,24 @@
   object-fit: cover;
 }
 
+/* video over the phone in the picture (Figma 5:5484: x 141, y 40,
+   242×490 in the 880×570 card). The recording is a bit narrower than the
+   phone, so it is as tall as the phone and centred on it. Its corners are
+   cut along the phone's rounded edge so the dark background of the
+   recording is not seen; luminosity blend as in Figma. */
+.image video.phoneVideo {
+  position: absolute;
+  top: 6.968%;
+  left: 16.341%;
+  height: 86.046%;
+  width: auto;
+  aspect-ratio: 540 / 1120;
+  object-fit: cover;
+  clip-path: inset(0.45% round 17% / 8.2%);
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+
 /* "coming soon" badge for phones (see HomeItem.tsx). Hidden on computers,
    where the cursor shows the same words */
 .badge {
