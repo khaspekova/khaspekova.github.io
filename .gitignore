@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# readable text of password-protected case studies (only the encrypted
+# copy in public/locked/ goes to GitHub)
+/private/

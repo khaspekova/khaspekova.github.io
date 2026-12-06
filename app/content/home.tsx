@@ -34,12 +34,12 @@ export const HOME_SECTIONS: HomeSection[] = [
   {
     title: "E-bike battery-swap platform",
     company: "Enyring",
+    href: "/enyring",
     categories: ["mobile", "web"],
     description:
       "I led design end to end across three surfaces: the rider app, the station screens, and the back office for operators. I took the product from concept to a live pilot with couriers and businesses in Berlin. In its first six weeks, riders covered 3,370 km over 1,095 rides and completed 217 swaps, with a median swap time of about 23 seconds.",
     externalUrl: "https://enyring.eu/",
     externalLabel: "enyring.eu",
-    cursorText: "coming soon",
     img: { src: "/images/home/project_enyring.jpg", isPriorityImage: true },
   },
   {

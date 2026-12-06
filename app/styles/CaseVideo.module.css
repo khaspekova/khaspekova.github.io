@@ -1,0 +1,41 @@
+/* case study video with a small sound button in the corner */
+.wrap {
+  position: relative;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sound {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sound:hover {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 768px) {
+  .sound {
+    right: 10px;
+    bottom: 10px;
+    width: 32px;
+    height: 32px;
+  }
+}

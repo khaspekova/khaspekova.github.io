@@ -1,0 +1,28 @@
+/* Enyring case page (Figma node 151:43939). The shared layout comes from
+   Boucoup.module.css; this file holds the video and the locked part. */
+
+/* video: 1180 x 623 (the film is a bit wider, so its sides are cut), 53px under the role and team (Figma) */
+.video {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1180 / 623;
+  border-radius: 10px;
+  margin-top: 53px !important;
+}
+
+
+/* the closed part starts 134px under the video */
+.locked {
+  margin-top: 134px !important;
+}
+
+@media (max-width: 768px) {
+  .video {
+    border-radius: 8px;
+    margin-top: 40px !important;
+  }
+
+  .locked {
+    margin-top: 64px !important;
+  }
+}

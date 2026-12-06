@@ -22,7 +22,7 @@ export default function Footer() {
   const isExperience = path === "/experience";
   const isCase = CASE_PAGES.includes(path);
   // the new case pages are 1180px wide like home, so they get the home footer
-  const isBoucoup = ["/boucoup", "/saving-feature", "/design-system"].includes(
+  const isBoucoup = ["/boucoup", "/saving-feature", "/design-system", "/enyring"].includes(
     path,
   );
 
