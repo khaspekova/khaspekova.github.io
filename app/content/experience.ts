@@ -24,7 +24,7 @@ export const WORK: ExperienceEntry[] = [
     title: "Enyring",
     roles: [{ title: "Founding Product Designer" }],
     description: [
-      "I lead design across Enyring's battery-swap platform: the rider app, the station screens and the fleet back office. I took it from MVP to a live pilot with Berlin couriers and businesses, and I'm now building the design system that ties it into one product.",
+      "As the founding designer, I lead design across Enyring's e-bike battery-swap platform: the rider app, the station screens and the back office. Took it from MVP to a live pilot with Berlin couriers and businesses, where the median battery swap already takes about 23 seconds. Now shaping the vision for a fleet management product, from concept to MVP, and helping build the company website, vibe-coding parts of it myself.",
     ],
   },
   {
