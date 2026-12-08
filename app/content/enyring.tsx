@@ -1,6 +1,7 @@
 // Enyring case page texts (Figma node 151:43939).
-// Only the open part goes here. The texts behind the password are kept in
-// private/enyring.json (not in git) and go on the site only encrypted:
+// Only the open part goes here. The rest (texts, pictures, videos) is kept in
+// private/enyring.json and private/enyring-media (not in git) and goes on the
+// site only encrypted:
 //   CASE_PASSWORD='…' node scripts/encrypt-case.mjs enyring
 
 import type { TextBlock } from "@/content/boucoup";
@@ -28,9 +29,9 @@ export const TEAM: TextBlock = {
 
 // the first text after the video, shown fading out above the password field
 export const TEASER: TextBlock = {
-  title: "Five systems, one button",
+  title: "The problem",
   lines: [
-    "A swap looks simple. Underneath, the battery, the motor, an IoT tracker, the station and the app all talk to each other, and each has its own backend and its own team. The app is the one place where they have to look like one thing. Riders don't care which system failed. They just see that the bike didn't start.",
+    "When I joined, the app had been built one feature at a time, with no logic a rider could follow. People didn't know what to tap or what a button did. For a hardware product, the app is the first thing a rider touches, so every unclear screen turned into frustration and worry about the bike itself.",
   ],
 };
 

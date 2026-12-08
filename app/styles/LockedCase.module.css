@@ -28,15 +28,107 @@
   margin-top: 8px;
 }
 
-/* opened: the texts one after another, 120px apart */
-.open {
-  display: flex;
-  flex-direction: column;
-  gap: 120px;
+/* ---- opened: the blocks one after another, each with its own gap from
+   Figma (--gap); on phones the gaps are a third smaller ---- */
+.block {
+  margin-top: var(--gap);
 }
 
 @media (max-width: 768px) {
-  .open {
-    gap: 80px;
+  .block {
+    margin-top: calc(var(--gap) * 0.66);
+  }
+}
+
+/* a picture: rounded, light grey until it is decrypted, then fades in */
+.pic {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f2f2f2;
+}
+
+.pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loaded {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* the code page: a sheet of paper with a soft shadow (Figma) */
+.shadow {
+  border-radius: 4px;
+  overflow: visible;
+  box-shadow:
+    0 16px 40px 0 rgba(43, 40, 24, 0.12),
+    0 4px 12px 0 rgba(43, 40, 24, 0.22),
+    0 0 0 0.5px rgba(43, 40, 24, 0.08);
+}
+
+.shadow img {
+  border-radius: 4px;
+}
+
+/* pictures side by side, same height (each grows by its proportions) */
+.row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.row > .pic {
+  width: auto;
+  min-width: 0;
+}
+
+/* dark full-width band (1280 x 875) with the picture in the column */
+.band {
+  background: #111110;
+  padding: clamp(24px, 4.53vw, 58px) 0;
+}
+
+.bandInner {
+  width: calc(100% - 60px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.flat {
+  background: none;
+  border-radius: 0;
+}
+
+/* full-width picture 1280 x 869, no taller than that on wide screens */
+.wide {
+  border-radius: 0;
+  aspect-ratio: auto !important;
+  height: min(67.891vw, 869px);
+}
+
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .row > .pic {
+    width: 100%;
+    flex: none !important;
+  }
+
+  .bandInner {
+    width: calc(100% - 32px);
   }
 }
