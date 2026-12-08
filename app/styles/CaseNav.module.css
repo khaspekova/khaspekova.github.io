@@ -1,0 +1,27 @@
+/* "← Prev   Next →" at the end of a case page */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 120px;
+  font-family: var(--font-geist);
+  font-size: 18px;
+  line-height: 25px;
+  color: var(--gray-default);
+}
+
+.link {
+  display: inline-flex;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+  .nav {
+    margin-top: 80px;
+  }
+}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import base from "@/styles/Boucoup.module.css";
 import classes from "@/styles/DesignSystem.module.css";
 
+import CaseNav from "@/components/CaseNav";
 import ScrambleText from "@/components/UI/ScrambleText";
 import type { TextBlock } from "@/content/boucoup";
 import {
@@ -34,9 +35,7 @@ function Line({ text }: { text: string }) {
     <>
       {text
         .split("**")
-        .map((part, i) =>
-          i % 2 ? <strong key={i}>{part}</strong> : part,
-        )}
+        .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
     </>
   );
 }
@@ -69,139 +68,142 @@ function Icon({
 
 export default function DesignSystem() {
   return (
-    <div className={base.page}>
-      {/* title, description, role and team */}
-      <section className={base.intro}>
-        <div className={base.introTop}>
-          <h1 className={classes.title}>
-            <ScrambleText text={INTRO.title} />
-          </h1>
-          <p className={base.description}>{INTRO.description}</p>
-        </div>
-        <div className={base.meta}>
-          <Text {...ROLE} />
-          <Text {...TEAM} />
-        </div>
-      </section>
+    <>
+      <div className={base.page}>
+        {/* title, description, role and team */}
+        <section className={base.intro}>
+          <div className={base.introTop}>
+            <h1 className={classes.title}>
+              <ScrambleText text={INTRO.title} />
+            </h1>
+            <p className={base.description}>{INTRO.description}</p>
+          </div>
+          <div className={base.meta}>
+            <Text {...ROLE} />
+            <Text {...TEAM} />
+          </div>
+        </section>
 
-      {/* dark card with the components */}
-      <div className={`${base.card} ${base.dark} ${classes.hero}`}>
-        <Image
-          {...HERO_IMAGE}
-          alt={HERO_IMAGE.alt}
-          sizes="(max-width: 1280px) 92vw, 1180px"
-          priority
-        />
-      </div>
-
-      <Text {...PROBLEM} />
-      <div className={classes.afterText}>
-        <Text {...LOOKING} />
-      </div>
-      {/* grey full-width band with the checklist */}
-      <div className={`${base.fullBleed} ${classes.band}`}>
-        <div className={classes.checklist}>
+        {/* dark card with the components */}
+        <div className={`${base.card} ${base.dark} ${classes.hero}`}>
           <Image
-            {...CHECKLIST_IMAGE}
-            alt={CHECKLIST_IMAGE.alt}
-            sizes="(max-width: 1280px) 74vw, 945px"
+            {...HERO_IMAGE}
+            alt={HERO_IMAGE.alt}
+            sizes="(max-width: 1280px) 92vw, 1180px"
+            priority
           />
         </div>
-      </div>
 
-      <Text {...ATOMS} />
-      {/* token chain diagram on white */}
-      <div className={classes.tokens}>
-        <Image
-          {...TOKENS_IMAGE}
-          alt={TOKENS_IMAGE.alt}
-          sizes="(max-width: 1280px) 92vw, 1182px"
-        />
-      </div>
-
-      <Text {...SIMPLE} />
-      {/* six coloured tiles with parts of the system */}
-      <div className={`${base.card} ${classes.collage}`}>
-        <Image
-          {...COLLAGE_IMAGE}
-          alt={COLLAGE_IMAGE.alt}
-          sizes="(max-width: 1280px) 92vw, 1181px"
-        />
-      </div>
-
-      <Text {...ACCESSIBILITY} />
-      {/* style board: app screen, type scale, colours, icons */}
-      <div className={`${base.fullBleed} ${classes.board}`}>
-        <div className={classes.boardInner}>
-          <div className={classes.appScreen}>
-            <Image
-              {...BOARD.appScreen}
-              alt={BOARD.appScreen.alt}
-              sizes="(max-width: 1280px) 23vw, 290px"
-            />
-          </div>
-
-          <div className={classes.cream} />
-          <div className={classes.blue} />
-          <div className={classes.light} />
-          <div className={classes.white} />
-          <div className={classes.black} />
-
-          {BOARD.type.map((t, i) => (
-            <Fragment key={t.name}>
-              <p className={classes[`type${i + 1}`]}>{t.name}</p>
-              <div className={`${classes.spec} ${classes[`spec${i + 1}`]}`}>
-                <p>font-size: {t.size}</p>
-                <p>font-height: {t.height}</p>
-                <p>font weight: {t.weight}</p>
-              </div>
-            </Fragment>
-          ))}
-
-          <div className={classes.menu}>
-            <Image
-              {...BOARD.menu}
-              alt={BOARD.menu.alt}
-              sizes="(max-width: 1280px) 16vw, 205px"
-            />
-          </div>
-
-          <div className={`${classes.label} ${classes.labelBlue}`}>
-            <p className={classes.labelName}>Blue 400 (Base)</p>
-            <p>#2E73E2</p>
-          </div>
-          <div className={`${classes.label} ${classes.labelBlack}`}>
-            <p className={classes.labelName}>Black</p>
-            <p>#101010</p>
-          </div>
-
-          <Icon className={classes.iconCall}>
-            <img className={classes.iconFill} src={BOARD.iconPhone} alt="" />
-          </Icon>
-          <Icon className={classes.iconMessage}>
-            <img className={classes.iconFill} src={BOARD.iconSms} alt="" />
-          </Icon>
-          <Icon className={classes.iconGa}>
-            <span className={classes.keyFull}>
-              <img src={BOARD.iconKey} alt="" />
-            </span>
-            <span className={classes.keyCrop}>
-              <img src={BOARD.iconKey} alt="" />
-            </span>
-            <span className={classes.gaWrap}>
-              <img src={BOARD.iconGa} alt="" />
-            </span>
-          </Icon>
-          <Icon className={classes.iconQuestions}>
-            <span className={classes.keyFull}>
-              <img src={BOARD.iconKey} alt="" />
-            </span>
-          </Icon>
+        <Text {...PROBLEM} />
+        <div className={classes.afterText}>
+          <Text {...LOOKING} />
         </div>
-      </div>
+        {/* grey full-width band with the checklist */}
+        <div className={`${base.fullBleed} ${classes.band}`}>
+          <div className={classes.checklist}>
+            <Image
+              {...CHECKLIST_IMAGE}
+              alt={CHECKLIST_IMAGE.alt}
+              sizes="(max-width: 1280px) 74vw, 945px"
+            />
+          </div>
+        </div>
 
-      <Text {...HANDOFF} />
-      <Text {...OUTCOME} />
-    </div>
+        <Text {...ATOMS} />
+        {/* token chain diagram on white */}
+        <div className={classes.tokens}>
+          <Image
+            {...TOKENS_IMAGE}
+            alt={TOKENS_IMAGE.alt}
+            sizes="(max-width: 1280px) 92vw, 1182px"
+          />
+        </div>
+
+        <Text {...SIMPLE} />
+        {/* six coloured tiles with parts of the system */}
+        <div className={`${base.card} ${classes.collage}`}>
+          <Image
+            {...COLLAGE_IMAGE}
+            alt={COLLAGE_IMAGE.alt}
+            sizes="(max-width: 1280px) 92vw, 1181px"
+          />
+        </div>
+
+        <Text {...ACCESSIBILITY} />
+        {/* style board: app screen, type scale, colours, icons */}
+        <div className={`${base.fullBleed} ${classes.board}`}>
+          <div className={classes.boardInner}>
+            <div className={classes.appScreen}>
+              <Image
+                {...BOARD.appScreen}
+                alt={BOARD.appScreen.alt}
+                sizes="(max-width: 1280px) 23vw, 290px"
+              />
+            </div>
+
+            <div className={classes.cream} />
+            <div className={classes.blue} />
+            <div className={classes.light} />
+            <div className={classes.white} />
+            <div className={classes.black} />
+
+            {BOARD.type.map((t, i) => (
+              <Fragment key={t.name}>
+                <p className={classes[`type${i + 1}`]}>{t.name}</p>
+                <div className={`${classes.spec} ${classes[`spec${i + 1}`]}`}>
+                  <p>font-size: {t.size}</p>
+                  <p>font-height: {t.height}</p>
+                  <p>font weight: {t.weight}</p>
+                </div>
+              </Fragment>
+            ))}
+
+            <div className={classes.menu}>
+              <Image
+                {...BOARD.menu}
+                alt={BOARD.menu.alt}
+                sizes="(max-width: 1280px) 16vw, 205px"
+              />
+            </div>
+
+            <div className={`${classes.label} ${classes.labelBlue}`}>
+              <p className={classes.labelName}>Blue 400 (Base)</p>
+              <p>#2E73E2</p>
+            </div>
+            <div className={`${classes.label} ${classes.labelBlack}`}>
+              <p className={classes.labelName}>Black</p>
+              <p>#101010</p>
+            </div>
+
+            <Icon className={classes.iconCall}>
+              <img className={classes.iconFill} src={BOARD.iconPhone} alt="" />
+            </Icon>
+            <Icon className={classes.iconMessage}>
+              <img className={classes.iconFill} src={BOARD.iconSms} alt="" />
+            </Icon>
+            <Icon className={classes.iconGa}>
+              <span className={classes.keyFull}>
+                <img src={BOARD.iconKey} alt="" />
+              </span>
+              <span className={classes.keyCrop}>
+                <img src={BOARD.iconKey} alt="" />
+              </span>
+              <span className={classes.gaWrap}>
+                <img src={BOARD.iconGa} alt="" />
+              </span>
+            </Icon>
+            <Icon className={classes.iconQuestions}>
+              <span className={classes.keyFull}>
+                <img src={BOARD.iconKey} alt="" />
+              </span>
+            </Icon>
+          </div>
+        </div>
+
+        <Text {...HANDOFF} />
+        <Text {...OUTCOME} />
+      </div>
+      <CaseNav current="/design-system" />
+    </>
   );
 }

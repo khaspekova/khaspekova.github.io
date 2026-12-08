@@ -3,6 +3,7 @@ import Image from "next/image";
 import base from "@/styles/Boucoup.module.css";
 import classes from "@/styles/Savings.module.css";
 
+import CaseNav from "@/components/CaseNav";
 import ScrambleText from "@/components/UI/ScrambleText";
 import type { TextBlock } from "@/content/boucoup";
 import {
@@ -84,104 +85,115 @@ function Phone({ src, alt, width, height }: (typeof HERO_PHONES)[number]) {
 
 export default function SavingPage() {
   return (
-    <div className={base.page}>
-      {/* title, description, role and team */}
-      <section className={base.intro}>
-        <div className={base.introTop}>
-          <h1 className={classes.title}>
-            <ScrambleText text={INTRO.title} />
-          </h1>
-          <p className={base.description}>{INTRO.description}</p>
-        </div>
-        <div className={base.meta}>
-          <Text {...ROLE} />
-          <Text {...TEAM} />
-        </div>
-      </section>
-
-      {/* dark card with four phones */}
-      <div className={`${base.card} ${base.dark} ${classes.hero}`}>
-        <div className={classes.phones}>
-          {HERO_PHONES.map((p) => (
-            <Phone key={p.src} {...p} />
-          ))}
-        </div>
-      </div>
-
-      <Text {...PROBLEM} />
-      {/* dark card with research screenshots */}
-      <div className={`${base.card} ${base.dark} ${classes.research}`}>
-        <div className={classes.research1}>
-          <Image
-            {...RESEARCH_IMAGES.main}
-            alt={RESEARCH_IMAGES.main.alt}
-            sizes="(max-width: 1280px) 60vw, 710px"
-          />
-        </div>
-        <div className={classes.research2}>
-          <Image
-            {...RESEARCH_IMAGES.side}
-            alt={RESEARCH_IMAGES.side.alt}
-            sizes="(max-width: 1280px) 72vw, 860px"
-          />
-        </div>
-        <div className={classes.research3}>
-          <Image
-            {...RESEARCH_IMAGES.side}
-            alt={RESEARCH_IMAGES.side.alt}
-            sizes="(max-width: 1280px) 72vw, 860px"
-          />
-        </div>
-      </div>
-
-      <Text {...RESEARCH} />
-      {/* grey full-width band with other apps */}
-      <div className={`${base.fullBleed} ${classes.band}`}>
-        {COMPARE_IMAGES.map((img, i) => (
-          <div key={img.src} className={classes[`compare${i + 1}`]}>
-            <Image {...img} alt={img.alt} sizes="(max-width: 1280px) 50vw, 640px" />
+    <>
+      <div className={base.page}>
+        {/* title, description, role and team */}
+        <section className={base.intro}>
+          <div className={base.introTop}>
+            <h1 className={classes.title}>
+              <ScrambleText text={INTRO.title} />
+            </h1>
+            <p className={base.description}>{INTRO.description}</p>
           </div>
-        ))}
-      </div>
-
-      <div className={base.textGroup}>
-        <Text {...GOALS} />
-        <Text {...HIDING} />
-      </div>
-      {/* dark card with four goal screens */}
-      <div className={`${base.card} ${base.dark} ${classes.goals}`}>
-        {GOAL_IMAGES.map((img, i) => (
-          <div key={img.src} className={classes[`goal${i + 1}`]}>
-            <Image {...img} alt={img.alt} sizes="(max-width: 1280px) 20vw, 240px" />
+          <div className={base.meta}>
+            <Text {...ROLE} />
+            <Text {...TEAM} />
           </div>
-        ))}
-      </div>
+        </section>
 
-      <Text {...TESTING} />
-      {/* user flow, full width */}
-      <div className={`${base.fullBleed} ${classes.flow}`}>
-        <Image {...FLOW_IMAGE} alt={FLOW_IMAGE.alt} sizes="180vw" />
-      </div>
+        {/* dark card with four phones */}
+        <div className={`${base.card} ${base.dark} ${classes.hero}`}>
+          <div className={classes.phones}>
+            {HERO_PHONES.map((p) => (
+              <Phone key={p.src} {...p} />
+            ))}
+          </div>
+        </div>
 
-      <Text {...BUILDING} />
-      {/* dark card with six screens */}
-      <div className={`${base.card} ${base.dark} ${classes.build}`}>
-        {BUILD_IMAGES.map((img, i) => (
-          <div key={img.src} className={classes[`build${i + 1}`]}>
+        <Text {...PROBLEM} />
+        {/* dark card with research screenshots */}
+        <div className={`${base.card} ${base.dark} ${classes.research}`}>
+          <div className={classes.research1}>
             <Image
-              src={img.src}
-              alt={img.alt}
-              width={381}
-              height={813}
-              sizes="(max-width: 1280px) 15vw, 180px"
+              {...RESEARCH_IMAGES.main}
+              alt={RESEARCH_IMAGES.main.alt}
+              sizes="(max-width: 1280px) 60vw, 710px"
             />
           </div>
-        ))}
-      </div>
+          <div className={classes.research2}>
+            <Image
+              {...RESEARCH_IMAGES.side}
+              alt={RESEARCH_IMAGES.side.alt}
+              sizes="(max-width: 1280px) 72vw, 860px"
+            />
+          </div>
+          <div className={classes.research3}>
+            <Image
+              {...RESEARCH_IMAGES.side}
+              alt={RESEARCH_IMAGES.side.alt}
+              sizes="(max-width: 1280px) 72vw, 860px"
+            />
+          </div>
+        </div>
 
-      <div className={classes.outcome}>
-        <Text {...OUTCOME} />
+        <Text {...RESEARCH} />
+        {/* grey full-width band with other apps */}
+        <div className={`${base.fullBleed} ${classes.band}`}>
+          {COMPARE_IMAGES.map((img, i) => (
+            <div key={img.src} className={classes[`compare${i + 1}`]}>
+              <Image
+                {...img}
+                alt={img.alt}
+                sizes="(max-width: 1280px) 50vw, 640px"
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className={base.textGroup}>
+          <Text {...GOALS} />
+          <Text {...HIDING} />
+        </div>
+        {/* dark card with four goal screens */}
+        <div className={`${base.card} ${base.dark} ${classes.goals}`}>
+          {GOAL_IMAGES.map((img, i) => (
+            <div key={img.src} className={classes[`goal${i + 1}`]}>
+              <Image
+                {...img}
+                alt={img.alt}
+                sizes="(max-width: 1280px) 20vw, 240px"
+              />
+            </div>
+          ))}
+        </div>
+
+        <Text {...TESTING} />
+        {/* user flow, full width */}
+        <div className={`${base.fullBleed} ${classes.flow}`}>
+          <Image {...FLOW_IMAGE} alt={FLOW_IMAGE.alt} sizes="180vw" />
+        </div>
+
+        <Text {...BUILDING} />
+        {/* dark card with six screens */}
+        <div className={`${base.card} ${base.dark} ${classes.build}`}>
+          {BUILD_IMAGES.map((img, i) => (
+            <div key={img.src} className={classes[`build${i + 1}`]}>
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={381}
+                height={813}
+                sizes="(max-width: 1280px) 15vw, 180px"
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className={classes.outcome}>
+          <Text {...OUTCOME} />
+        </div>
       </div>
-    </div>
+      <CaseNav current="/saving-feature" />
+    </>
   );
 }
