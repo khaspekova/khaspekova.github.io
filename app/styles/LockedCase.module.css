@@ -110,11 +110,18 @@
   border-radius: 0;
 }
 
-/* full-width picture 1280 x 869, no taller than that on wide screens */
+/* full-width picture: the whole Figma image is 1459 x 869, of which a
+   1280px window shows 80px in from the left. Up to 1280px wide it is as
+   tall as in Figma (sides cut), then it stays 869px tall and shows more
+   of the sides, and from 1459px it is shown whole, growing with the window */
 .wide {
   border-radius: 0;
   aspect-ratio: auto !important;
-  height: min(67.891vw, 869px);
+  height: max(min(67.891vw, 869px), 59.561vw);
+}
+
+.wide img {
+  object-position: 44.7% center;
 }
 
 @media (max-width: 768px) {

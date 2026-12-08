@@ -4,9 +4,9 @@
   justify-content: center;
   gap: 32px;
   margin-top: 120px;
-  font-family: var(--font-geist);
-  font-size: 18px;
-  line-height: 25px;
+  font-family: var(--font-geist-mono);
+  font-size: 12px;
+  line-height: 16px;
   color: var(--gray-default);
 }
 
