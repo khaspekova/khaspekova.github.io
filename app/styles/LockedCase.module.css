@@ -47,9 +47,18 @@
   width: 100%;
   overflow: hidden;
   border-radius: 8px;
-  outline: 1px solid rgba(0, 0, 0, 0.05);
-  outline-offset: -1px;
   background: #f2f2f2;
+}
+
+/* the hairline edge sits on top of the picture (an outline on the box
+   would be covered by the picture inside it) */
+.pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
 }
 
 .pic img {
@@ -93,8 +102,6 @@
 
 .stage > .stageItem {
   position: absolute;
-  /* the code page is white on white, so its edge is a bit darker */
-  outline-color: rgba(0, 0, 0, 0.1);
 }
 
 /* dark full-width band (1280 x 875) with the picture in the column */
@@ -112,13 +119,16 @@
 .flat {
   background: none;
   border-radius: 0;
-  outline: none;
+}
+
+.flat::after,
+.wide::after {
+  content: none;
 }
 
 /* full-width picture (1459 x 869 in Figma), shown whole at any width */
 .wide {
   border-radius: 0;
-  outline: none;
 }
 
 @media (max-width: 768px) {
