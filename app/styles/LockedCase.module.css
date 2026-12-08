@@ -93,6 +93,19 @@
   min-width: 0;
 }
 
+/* a 1280px Figma frame, centred on the window and never wider than it;
+   the pictures sit on it in % (see "stage" in LockedCase.tsx) */
+.stage {
+  position: relative;
+  width: min(100vw, 1280px);
+  margin-left: calc(50% - min(50vw, 640px));
+  overflow-x: clip;
+}
+
+.stage > .stageItem {
+  position: absolute;
+}
+
 /* dark full-width band (1280 x 875) with the picture in the column */
 .band {
   background: #111110;
@@ -110,21 +123,29 @@
   border-radius: 0;
 }
 
-/* full-width picture: the whole Figma image is 1459 x 869, of which a
-   1280px window shows 80px in from the left. Up to 1280px wide it is as
-   tall as in Figma (sides cut), then it stays 869px tall and shows more
-   of the sides, and from 1459px it is shown whole, growing with the window */
+/* full-width picture (1459 x 869 in Figma), shown whole at any width */
 .wide {
   border-radius: 0;
-  aspect-ratio: auto !important;
-  height: max(min(67.891vw, 869px), 59.561vw);
-}
-
-.wide img {
-  object-position: 44.7% center;
 }
 
 @media (max-width: 768px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: auto;
+    margin-left: 0;
+    aspect-ratio: auto !important;
+    overflow: visible;
+  }
+
+  .stage > .stageItem {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+
   .row {
     flex-direction: column;
     gap: 12px;

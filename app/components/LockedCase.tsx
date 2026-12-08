@@ -44,6 +44,13 @@ type Block =
   | ({ type: "text"; gap: number } & TextBlock)
   | ({ type: "image" | "band" | "wide"; gap: number } & Picture)
   | { type: "row"; gap: number; items: Picture[] }
+  | {
+      type: "stage";
+      gap: number;
+      width: number;
+      height: number;
+      items: (Picture & { left: number; top: number })[];
+    }
   | { type: "phones"; gap: number; items: { media: MediaRef; label: string }[] };
 
 const fromB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -218,6 +225,29 @@ function BlockView({ block, opened }: { block: Block; opened: Opened }) {
               opened={opened}
               picture={p}
               style={{ flex: `${p.width / p.height} 1 0` }}
+            />
+          ))}
+        </div>
+      );
+    // pictures placed exactly as on the 1280px Figma frame (they may go past
+    // the text column, up to the edge of the frame)
+    case "stage":
+      return (
+        <div
+          className={classes.stage}
+          style={{ aspectRatio: `${block.width} / ${block.height}` }}
+        >
+          {block.items.map((p) => (
+            <Pic
+              key={p.media.id}
+              opened={opened}
+              picture={p}
+              className={classes.stageItem}
+              style={{
+                left: `${(p.left / block.width) * 100}%`,
+                top: `${(p.top / block.height) * 100}%`,
+                width: `${(p.width / block.width) * 100}%`,
+              }}
             />
           ))}
         </div>
