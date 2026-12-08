@@ -40,12 +40,15 @@
   }
 }
 
-/* a picture: rounded, light grey until it is decrypted, then fades in */
+/* a picture: rounded with a hairline edge (like daria.works), light grey
+   until it is decrypted, then fades in */
 .pic {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 8px;
+  outline: 1px solid rgba(0, 0, 0, 0.05);
+  outline-offset: -1px;
   background: #f2f2f2;
 }
 
@@ -65,20 +68,6 @@
   from {
     opacity: 0;
   }
-}
-
-/* the code page: a sheet of paper with a soft shadow (Figma) */
-.shadow {
-  border-radius: 4px;
-  overflow: visible;
-  box-shadow:
-    0 16px 40px 0 rgba(43, 40, 24, 0.12),
-    0 4px 12px 0 rgba(43, 40, 24, 0.22),
-    0 0 0 0.5px rgba(43, 40, 24, 0.08);
-}
-
-.shadow img {
-  border-radius: 4px;
 }
 
 /* pictures side by side, same height (each grows by its proportions) */
@@ -121,11 +110,13 @@
 .flat {
   background: none;
   border-radius: 0;
+  outline: none;
 }
 
 /* full-width picture (1459 x 869 in Figma), shown whole at any width */
 .wide {
   border-radius: 0;
+  outline: none;
 }
 
 @media (max-width: 768px) {

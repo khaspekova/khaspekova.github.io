@@ -37,7 +37,6 @@ interface Picture {
   width: number;
   height: number;
   alt: string;
-  shadow?: boolean;
 }
 
 type Block =
@@ -162,7 +161,7 @@ function Pic({
   return (
     <div
       ref={holder}
-      className={`${classes.pic} ${picture.shadow ? classes.shadow : ""} ${className}`}
+      className={`${classes.pic} ${className ?? ""}`}
       style={{ aspectRatio: `${picture.width} / ${picture.height}`, ...style }}
     >
       {url && <img src={url} alt={picture.alt} className={classes.loaded} />}
