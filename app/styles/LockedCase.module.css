@@ -93,6 +93,8 @@
 
 .stage > .stageItem {
   position: absolute;
+  /* the code page is white on white, so its edge is a bit darker */
+  outline-color: rgba(0, 0, 0, 0.1);
 }
 
 /* dark full-width band (1280 x 875) with the picture in the column */
