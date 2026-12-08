@@ -122,7 +122,8 @@
 }
 
 .flat::after,
-.wide::after {
+.wide::after,
+.noEdge::after {
   content: none;
 }
 

@@ -37,6 +37,8 @@ interface Picture {
   width: number;
   height: number;
   alt: string;
+  /** false: no hairline edge (a picture with its own frame, like a laptop) */
+  edge?: boolean;
 }
 
 type Block =
@@ -161,7 +163,7 @@ function Pic({
   return (
     <div
       ref={holder}
-      className={`${classes.pic} ${className ?? ""}`}
+      className={`${classes.pic} ${picture.edge === false ? classes.noEdge : ""} ${className ?? ""}`}
       style={{ aspectRatio: `${picture.width} / ${picture.height}`, ...style }}
     >
       {url && <img src={url} alt={picture.alt} className={classes.loaded} />}
