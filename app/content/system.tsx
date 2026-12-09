@@ -71,17 +71,20 @@ export const OUTCOME: TextBlock = {
 
 const DIR = "/images/system/v2";
 
+// Figma 131:5263: the components, full width (1280 x 604)
 export const HERO_IMAGE = {
-  src: `${DIR}/hero.png`,
-  width: 4096,
-  height: 2305,
+  src: `${DIR}/hero-wide.jpg`,
+  width: 2560,
+  height: 1208,
   alt: "Boucoup components: cards, inputs, buttons and screens",
 };
 
+// Figma 420:51678: the checklist in a window on a watercolour card
+// (1180 x 636), exported whole
 export const CHECKLIST_IMAGE = {
-  src: `${DIR}/checklist.png`,
-  width: 3916,
-  height: 2212,
+  src: `${DIR}/checklist-card.jpg`,
+  width: 2360,
+  height: 1272,
   alt: "Design system checklist",
 };
 
@@ -100,13 +103,13 @@ export const TOKENS_IMAGE = {
   alt: "Design tokens: value, primitive, semantic and component-specific tokens",
 };
 
-// six tiles: cards, styles, icons, breakpoints, colour tokens, illustration
-// style (Figma 155:46075)
+// six tiles: cards, styles, icons, date pickers, colour tokens, illustration
+// style (Figma 420:51677)
 export const COLLAGE_IMAGE = {
   src: `${DIR}/collage.png`,
-  width: 2480,
-  height: 1208,
-  alt: "Parts of the system: cards, styles, icons, breakpoints, colour tokens and illustration style",
+  width: 2362,
+  height: 1150,
+  alt: "Parts of the system: cards, styles, icons, date pickers, colour tokens and illustration style",
 };
 
 // the style board: app screen, type scale, colours and icons

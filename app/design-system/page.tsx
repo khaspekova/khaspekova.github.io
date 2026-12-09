@@ -85,12 +85,12 @@ export default function DesignSystem() {
           </div>
         </section>
 
-        {/* dark card with the components */}
-        <div className={`${base.card} ${base.dark} ${classes.hero}`}>
+        {/* the components, full width */}
+        <div className={`${base.fullBleed} ${classes.hero}`}>
           <Image
             {...HERO_IMAGE}
             alt={HERO_IMAGE.alt}
-            sizes="(max-width: 1280px) 92vw, 1180px"
+            sizes="100vw"
             priority
           />
         </div>
@@ -99,15 +99,13 @@ export default function DesignSystem() {
         <div className={classes.afterText}>
           <Text {...LOOKING} />
         </div>
-        {/* grey full-width band with the checklist */}
-        <div className={`${base.fullBleed} ${classes.band}`}>
-          <div className={classes.checklist}>
-            <Image
-              {...CHECKLIST_IMAGE}
-              alt={CHECKLIST_IMAGE.alt}
-              sizes="(max-width: 1280px) 74vw, 945px"
-            />
-          </div>
+        {/* the checklist on a watercolour card */}
+        <div className={base.tile}>
+          <Image
+            {...CHECKLIST_IMAGE}
+            alt={CHECKLIST_IMAGE.alt}
+            sizes="(max-width: 1280px) 92vw, 1180px"
+          />
         </div>
 
         <Text {...ATOMS} />
