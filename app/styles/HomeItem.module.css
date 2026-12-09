@@ -80,8 +80,6 @@
 .image {
   position: relative;
   display: block;
-  /* sizes inside (the palette puzzle) are in % of the card width */
-  container-type: inline-size;
   overflow: hidden;
   border-radius: 10px;
   aspect-ratio: 880 / 570;

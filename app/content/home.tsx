@@ -149,8 +149,9 @@ export const HOME_SECTIONS: HomeSection[] = [
           left: "11.023%",
           top: "10.175%",
           width: "38.409%",
-          // 59px of the 880px card, so it scales with the card
-          radius: "6.705cqw",
+          // 59px corners: in % of this 338 x 721px picture, so they
+          // scale with the card
+          radius: "17.456% / 8.181%",
         },
       ],
     },
