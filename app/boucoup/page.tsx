@@ -11,24 +11,25 @@ import {
   IDEA,
   INTRO,
   OUTCOME,
-  OUTCOME_IMAGE,
   PARENT_FLOW_IMAGE,
   PROBLEM,
   REGISTRATION_IMAGES,
   RESEARCH,
   ROLE,
+  SIGNING_UP,
   SYSTEM,
   TEAM,
   TESTING,
-  THEME_IMAGES,
-  TextBlock,
+  TESTING_IMAGES,
+  THEMES_IMAGE,
+  RichTextBlock,
   USER_FLOW_IMAGE,
 } from "@/content/boucoup";
 
 // Boucoup case page (Figma node 28:7471). Text blocks are 580px wide; each
 // is followed 56px below by a picture, and the next text starts 120px after.
 
-function Text({ title, lines }: TextBlock) {
+function Text({ title, lines }: RichTextBlock) {
   return (
     <div className={classes.text}>
       <h2 className={classes.heading}>
@@ -88,7 +89,11 @@ export default function Boucoup() {
           </div>
         </div>
 
-        <Text {...PROBLEM} />
+        {/* problem and research follow each other, 45px apart */}
+        <div className={classes.textPair}>
+          <Text {...PROBLEM} />
+          <Text {...RESEARCH} />
+        </div>
         {/* light blue full-width band with the user flow */}
         <div className={`${classes.fullBleed} ${classes.band}`}>
           <div className={classes.userFlow}>
@@ -102,28 +107,7 @@ export default function Boucoup() {
           </div>
         </div>
 
-        <Text {...RESEARCH} />
-        {/* the same screens in four client themes, full width */}
-        <div className={`${classes.fullBleed} ${classes.themes}`}>
-          <div className={classes.themesTrack}>
-            {THEME_IMAGES.map((img, i) => (
-              <div key={img.src} className={classes[`theme${i + 1}`]}>
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={1072}
-                  height={1060}
-                  sizes="25vw"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className={classes.textGroup}>
-          <Text {...IDEA} />
-          <Text {...SYSTEM} />
-        </div>
+        <Text {...IDEA} />
         {/* registration flow screens */}
         <div className={`${classes.card} ${classes.registration}`}>
           {REGISTRATION_IMAGES.map((img, i) => (
@@ -139,65 +123,72 @@ export default function Boucoup() {
           ))}
         </div>
 
-        <Text {...TESTING} />
-        {/* parent flow map, full width */}
-        <div className={`${classes.fullBleed} ${classes.parentFlow}`}>
+        <Text {...SYSTEM} />
+        {/* the app in three client themes, dark band the full width */}
+        <div className={`${classes.fullBleed} ${classes.themes}`}>
           <Image
-            src={PARENT_FLOW_IMAGE.src}
-            alt={PARENT_FLOW_IMAGE.alt}
-            width={3426}
-            height={2006}
+            src={THEMES_IMAGE.src}
+            alt={THEMES_IMAGE.alt}
+            width={2560}
+            height={1218}
             sizes="100vw"
           />
         </div>
 
-        <Text {...BUILDING} />
-        {/* dark card with the admin panel */}
-        <div className={`${classes.card} ${classes.dark} ${classes.admin}`}>
-          <div className={classes.adminLogin}>
-            <Image
-              src={ADMIN_IMAGES.login.src}
-              alt={ADMIN_IMAGES.login.alt}
-              width={2880}
-              height={1800}
-              sizes="(max-width: 1280px) 82vw, 965px"
-            />
-          </div>
-          <div className={classes.adminTransfers}>
-            <Image
-              src={ADMIN_IMAGES.transfers.src}
-              alt={ADMIN_IMAGES.transfers.alt}
-              width={2880}
-              height={1800}
-              sizes="(max-width: 1280px) 37vw, 438px"
-            />
-          </div>
-          <div className={classes.adminReporting}>
-            <Image
-              src={ADMIN_IMAGES.reporting.src}
-              alt={ADMIN_IMAGES.reporting.alt}
-              width={2880}
-              height={1800}
-              sizes="(max-width: 1280px) 37vw, 438px"
-            />
-          </div>
-        </div>
-
-        {/* outcome text with the phone cut-out next to it, 48px below */}
-        <section className={classes.outcome}>
-          <Text {...OUTCOME} />
-          <div className={classes.outcomeShape}>
-            <div className={classes.outcomePhone}>
+        <Text {...TESTING} />
+        {/* four cards, two by two */}
+        <div className={classes.grid}>
+          {TESTING_IMAGES.map((img) => (
+            <div key={img.src} className={classes.tile}>
               <Image
-                src={OUTCOME_IMAGE.src}
-                alt={OUTCOME_IMAGE.alt}
-                width={2048}
-                height={1091}
-                sizes="1400px"
+                src={img.src}
+                alt={img.alt}
+                width={1160}
+                height={1280}
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 46vw, 580px"
               />
             </div>
+          ))}
+        </div>
+
+        <Text {...BUILDING} />
+        {/* admin panel: member profile, then reporting and quick start */}
+        <div className={classes.grid}>
+          <div className={`${classes.tile} ${classes.tileWide}`}>
+            <Image
+              src={ADMIN_IMAGES.profile.src}
+              alt={ADMIN_IMAGES.profile.alt}
+              width={2360}
+              height={1280}
+              sizes="(max-width: 1280px) 92vw, 1180px"
+            />
           </div>
-        </section>
+          {[ADMIN_IMAGES.reporting, ADMIN_IMAGES.quickStart].map((img) => (
+            <div key={img.src} className={classes.tile}>
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={1160}
+                height={1280}
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 46vw, 580px"
+              />
+            </div>
+          ))}
+        </div>
+
+        <Text {...SIGNING_UP} />
+        {/* parent flow map and the login flow, full width */}
+        <div className={`${classes.fullBleed} ${classes.parentFlow}`}>
+          <Image
+            src={PARENT_FLOW_IMAGE.src}
+            alt={PARENT_FLOW_IMAGE.alt}
+            width={2560}
+            height={1774}
+            sizes="100vw"
+          />
+        </div>
+
+        <Text {...OUTCOME} />
       </div>
       <CaseNav current="/boucoup" />
     </>

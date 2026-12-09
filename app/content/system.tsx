@@ -129,3 +129,16 @@ export const BOARD = {
     { name: "Overline Bold", size: "12px", height: "18px", weight: "Bold" },
   ],
 };
+
+// under Handoff: two 580 x 640 cards side by side (Figma 418:50953 and
+// 418:50959), exported whole with their card background
+export const HANDOFF_IMAGES = [
+  {
+    src: `${DIR}/handoff-tokens.jpg`,
+    alt: "Tokens table in the Figma file: names, values and code",
+  },
+  {
+    src: `${DIR}/handoff-code.jpg`,
+    alt: "Breakpoint media queries as code snippets in the Figma file",
+  },
+];

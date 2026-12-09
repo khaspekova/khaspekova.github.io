@@ -15,6 +15,7 @@ import {
   CHECKLIST_IMAGE,
   COLLAGE_IMAGE,
   HANDOFF,
+  HANDOFF_IMAGES,
   HERO_IMAGE,
   INTRO,
   LOOKING,
@@ -201,6 +202,20 @@ export default function DesignSystem() {
         </div>
 
         <Text {...HANDOFF} />
+        {/* tokens and code snippets in the Figma file, two cards */}
+        <div className={base.grid}>
+          {HANDOFF_IMAGES.map((img) => (
+            <div key={img.src} className={base.tile}>
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={1160}
+                height={1280}
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 46vw, 580px"
+              />
+            </div>
+          ))}
+        </div>
         <Text {...OUTCOME} />
       </div>
       <CaseNav current="/design-system" />

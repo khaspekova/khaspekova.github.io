@@ -18,7 +18,7 @@
   margin-top: 56px;
 }
 
-.page > :is(.card, .fullBleed) + * {
+.page > :is(.card, .fullBleed, .grid) + * {
   margin-top: 120px;
 }
 
@@ -40,6 +40,16 @@
   margin-top: 16px;
   font-size: 15px;
   line-height: 23px;
+}
+
+.body b {
+  font-weight: 600;
+}
+
+.textPair {
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
 }
 
 .textGroup {
@@ -142,76 +152,6 @@
   height: 113.56%;
 }
 
-/* four themes: a grey band the full width of the window (1282 x 604 in
-   Figma); the outer phones touch its edges and are cut off */
-.themes {
-  aspect-ratio: 1282 / 604;
-  border-radius: 10px;
-  background-color: var(--gray-feature-bg);
-  box-shadow: inset 0 0 20px 0 rgba(68, 81, 162, 0.05);
-}
-
-.themesTrack {
-  position: absolute;
-  left: 0;
-  top: 24.503%;
-  width: 100%;
-  height: 50.993%;
-}
-
-.theme1,
-.theme2,
-.theme3,
-.theme4 {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
-.theme1 {
-  left: 0;
-  width: 18.175%;
-}
-
-.theme2 {
-  left: 23.049%;
-  width: 24.297%;
-}
-
-.theme3 {
-  left: 52.263%;
-  width: 24.297%;
-}
-
-.theme4 {
-  left: 81.814%;
-  width: 18.175%;
-}
-
-.theme1 img,
-.theme4 img {
-  top: 0;
-  width: 133.69%;
-  height: 100%;
-}
-
-.theme1 img {
-  left: -33.58%;
-}
-
-.theme4 img {
-  left: -0.1%;
-}
-
-.theme2 img,
-.theme3 img {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* registration screens */
 .reg1,
 .reg2,
@@ -262,48 +202,28 @@
   height: 100.85%;
 }
 
-/* admin panel */
-.admin {
-  aspect-ratio: 1180 / 743;
+/* ---- picture tiles: 580 x 640 cards, two per row, 20px apart; a wide
+   tile takes the whole 1180px row (1180 x 640). The pictures are
+   exported from Figma with their card background ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.adminLogin,
-.adminTransfers,
-.adminReporting {
-  position: absolute;
+.tile {
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 0 2px 0 var(--gray-menu);
 }
 
-.adminLogin {
-  left: 2.797%;
-  top: 9.301%;
-  width: 81.78%;
-  height: 81.157%;
-  border-radius: 6px;
+.tileWide {
+  grid-column: 1 / -1;
 }
 
-.adminTransfers,
-.adminReporting {
-  left: 60.085%;
-  width: 37.119%;
-  height: 36.878%;
-  border-radius: 4px;
-}
-
-.adminTransfers {
-  top: 11.454%;
-}
-
-.adminReporting {
-  top: 51.427%;
-}
-
-.admin img {
-  inset: 0;
+.tile img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 /* ---- full-width pictures ---- */
@@ -336,65 +256,19 @@
   height: 100.68%;
 }
 
-.parentFlow {
-  aspect-ratio: 1296 / 781;
-}
-
+/* the themes band (1280 x 609) and the parent flow (1280 x 887) are whole
+   pictures, stretched to the window width */
+.themes img,
 .parentFlow img {
-  left: -4.44%;
-  top: -1.29%;
-  width: 105.08%;
-  height: 102.09%;
-}
-
-/* ---- outcome: text and the phone cut-out, side by side, centred ---- */
-.outcome {
-  display: grid;
-  grid-template-columns: 580px auto;
-  column-gap: 89px;
-  align-items: center;
-  margin-top: 48px !important;
-}
-
-/* the phone sits inside a 463.8 x 614 cut-out shape */
-.outcomeShape {
-  width: 463.837px;
-  height: 614px;
-  padding: 36.706px 0 0 13.014px;
-}
-
-.outcomePhone {
-  position: relative;
-  width: 433.804px;
-  height: 564.613px;
-  overflow: hidden;
-  -webkit-mask: url("/images/boucoup/v2/outcome-mask.svg") no-repeat;
-  mask: url("/images/boucoup/v2/outcome-mask.svg") no-repeat;
-  -webkit-mask-size: 463.837px 614px;
-  mask-size: 463.837px 614px;
-  -webkit-mask-position: -13.014px -36.706px;
-  mask-position: -13.014px -36.706px;
-}
-
-.outcomePhone img {
-  position: absolute;
-  max-width: none;
-  left: -215.08%;
-  top: -28.96%;
-  width: 315.08%;
-  height: 128.96%;
-}
-
-@media (max-width: 1180px) {
-  .outcome {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 40px;
-  }
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* ---- phones ---- */
 @media (max-width: 768px) {
-  .page > :is(.card, .fullBleed) + * {
+  .page > :is(.card, .fullBleed, .grid) + * {
     margin-top: 80px;
   }
 
@@ -418,17 +292,12 @@
     border-radius: 8px;
   }
 
-  .themes {
-    border-radius: 0;
-  }
-
-  .outcome {
+  .grid {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 40px !important;
+    gap: 12px;
   }
 
-  .outcomeShape {
-    margin: 0 auto;
-    zoom: 0.75;
+  .tile {
+    border-radius: 8px;
   }
 }
