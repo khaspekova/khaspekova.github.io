@@ -69,6 +69,7 @@ export default function HomeItem({
       sizes="(max-width: 768px) 100vw, 880px"
       loading={img.isPriorityImage ? "eager" : "lazy"}
       priority={img.isPriorityImage}
+      className={img.darkenOnHover ? classes.darkenOnHover : undefined}
     />
   );
 

@@ -37,6 +37,9 @@ export interface HomeSection {
     hoverLayers?: HoverLayer[];
     /** the colour palette puzzle on top (Design System card) */
     palette?: boolean;
+    /** on hover the picture under the hover layers gets darker, so the
+     * coloured phones stand out from the background */
+    darkenOnHover?: boolean;
   };
   /** case page; without it the image is not a link */
   href?: string;
@@ -65,6 +68,17 @@ export const HOME_SECTIONS: HomeSection[] = [
         src: "/videos/enyring-home.mp4",
         poster: "/images/home/enyring-home-poster.jpg",
       },
+      darkenOnHover: true,
+      // Figma 400:36712: the three phones in their own colours
+      hoverLayers: [
+        {
+          src: "/images/home/enyring-phones-color.png",
+          left: "6.932%",
+          top: "5.965%",
+          width: "86.25%",
+          radius: "0",
+        },
+      ],
     },
   },
   {
@@ -136,22 +150,24 @@ export const HOME_SECTIONS: HomeSection[] = [
     cursorText: "coming soon",
     img: {
       src: "/images/home/project_lebard.jpg",
-      // Figma 1:121 (iPad) and 5:5730 (phone, on top)
+      darkenOnHover: true,
+      // Figma 1:121 (iPad, 546x768 at 243,46) and 5:5730 (phone,
+      // 298x635 at 163,75, on top)
       hoverLayers: [
         {
           src: "/images/home/lebard-ipad-color.png",
-          left: "27.368%",
-          top: "4.914%",
-          width: "65.731%",
+          left: "27.614%",
+          top: "8.07%",
+          width: "62.045%",
         },
         {
           src: "/images/home/lebard-phone-color.jpg",
-          left: "11.023%",
-          top: "10.175%",
-          width: "38.409%",
-          // 59px corners: in % of this 338 x 721px picture, so they
+          left: "18.523%",
+          top: "13.158%",
+          width: "33.864%",
+          // 59px corners: in % of this 298 x 635px picture, so they
           // scale with the card
-          radius: "17.456% / 8.181%",
+          radius: "19.799% / 9.291%",
         },
       ],
     },
