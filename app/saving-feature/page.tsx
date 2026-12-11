@@ -7,27 +7,28 @@ import CaseNav from "@/components/CaseNav";
 import ScrambleText from "@/components/UI/ScrambleText";
 import type { TextBlock } from "@/content/boucoup";
 import {
-  BUILD_IMAGES,
-  BUILDING,
-  COMPARE_IMAGES,
+  AFTER,
+  AFTER_IMAGE,
+  BANK_IMAGE,
+  FAMILIES,
+  FEATURE_IMAGES,
   FLOW_IMAGE,
-  GOAL_IMAGES,
-  GOALS,
-  HERO_PHONES,
+  HERO_IMAGE,
   HIDING,
   INTRO,
+  ONE_FEATURE,
   OUTCOME,
-  PHONE_FRAME_DIR,
+  OWNER_IMAGES,
+  OWNERS,
   PROBLEM,
-  RESEARCH,
-  RESEARCH_IMAGES,
+  RESEARCH_IMAGE,
   ROLE,
   TEAM,
   TESTING,
 } from "@/content/savings";
 
 // Saving feature case page (Figma node 104:5228). Same layout as Boucoup:
-// 580px text blocks and 1180px picture cards; pictures sit in % of a card.
+// 580px text blocks, 1180px pictures (one per row or two side by side).
 
 function Text({ title, lines }: TextBlock) {
   return (
@@ -36,49 +37,51 @@ function Text({ title, lines }: TextBlock) {
         <ScrambleText text={title} />
       </h2>
       <div className={base.body}>
-        {lines.map((line, i) =>
-          line.startsWith("- ") ? null : <p key={i}>{line || "\u00a0"}</p>,
-        )}
-        {lines.some((line) => line.startsWith("- ")) && (
-          <ul className={classes.list}>
-            {lines
-              .filter((line) => line.startsWith("- "))
-              .map((line) => (
-                <li key={line}>{line.slice(2)}</li>
-              ))}
-          </ul>
-        )}
+        {lines.map((line, i) => (
+          <p key={i}>{line}</p>
+        ))}
       </div>
     </div>
   );
 }
 
-// a screen inside an iPhone frame (the frame has a hole for the screen)
-function Phone({ src, alt, width, height }: (typeof HERO_PHONES)[number]) {
-  const part = (name: string) => `${PHONE_FRAME_DIR}/${name}.svg`;
+// one picture across the whole 1180px row
+function Wide({
+  image,
+  priority,
+}: {
+  image: { src: string; width: number; height: number; alt: string };
+  priority?: boolean;
+}) {
   return (
-    <div className={classes.phone}>
-      <div className={classes.phoneScreen}>
+    <div className={base.grid}>
+      <div className={`${base.tile} ${base.tileWide}`}>
         <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes="(max-width: 1280px) 18vw, 220px"
-          priority
+          {...image}
+          alt={image.alt}
+          sizes="(max-width: 1280px) 92vw, 1180px"
+          priority={priority}
         />
       </div>
-      {/* eslint-disable @next/next/no-img-element */}
-      <img className={classes.phoneButtons} src={part("buttons")} alt="" />
-      <img className={classes.phoneSurround} src={part("surround")} alt="" />
-      <img className={classes.phoneBezel} src={part("background")} alt="" />
-      <span className={classes.antenna1} />
-      <span className={classes.antenna2} />
-      <span className={classes.antenna3} />
-      <span className={classes.antenna4} />
-      <img className={classes.phoneCamera} src={part("camera")} alt="" />
-      <img className={classes.phoneSpeaker} src={part("speaker")} alt="" />
-      {/* eslint-enable @next/next/no-img-element */}
+    </div>
+  );
+}
+
+// two 580 x 640 pictures side by side
+function Pair({ images }: { images: { src: string; alt: string }[] }) {
+  return (
+    <div className={base.grid}>
+      {images.map((img) => (
+        <div key={img.src} className={base.tile}>
+          <Image
+            src={img.src}
+            alt={img.alt}
+            width={1160}
+            height={1280}
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 46vw, 580px"
+          />
+        </div>
+      ))}
     </div>
   );
 }
@@ -101,94 +104,33 @@ export default function SavingPage() {
           </div>
         </section>
 
-        {/* dark card with four phones */}
-        <div className={`${base.card} ${base.dark} ${classes.hero}`}>
-          <div className={classes.phones}>
-            {HERO_PHONES.map((p) => (
-              <Phone key={p.src} {...p} />
-            ))}
-          </div>
-        </div>
-
-        <Text {...PROBLEM} />
-        {/* dark card with research screenshots */}
-        <div className={`${base.card} ${base.dark} ${classes.research}`}>
-          <div className={classes.research1}>
-            <Image
-              {...RESEARCH_IMAGES.main}
-              alt={RESEARCH_IMAGES.main.alt}
-              sizes="(max-width: 1280px) 60vw, 710px"
-            />
-          </div>
-          <div className={classes.research2}>
-            <Image
-              {...RESEARCH_IMAGES.side}
-              alt={RESEARCH_IMAGES.side.alt}
-              sizes="(max-width: 1280px) 72vw, 860px"
-            />
-          </div>
-          <div className={classes.research3}>
-            <Image
-              {...RESEARCH_IMAGES.side}
-              alt={RESEARCH_IMAGES.side.alt}
-              sizes="(max-width: 1280px) 72vw, 860px"
-            />
-          </div>
-        </div>
-
-        <Text {...RESEARCH} />
-        {/* grey full-width band with other apps */}
-        <div className={`${base.fullBleed} ${classes.band}`}>
-          {COMPARE_IMAGES.map((img, i) => (
-            <div key={img.src} className={classes[`compare${i + 1}`]}>
-              <Image
-                {...img}
-                alt={img.alt}
-                sizes="(max-width: 1280px) 50vw, 640px"
-              />
-            </div>
-          ))}
-        </div>
+        <Wide image={HERO_IMAGE} priority />
 
         <div className={base.textGroup}>
-          <Text {...GOALS} />
-          <Text {...HIDING} />
+          <Text {...PROBLEM} />
+          <Text {...FAMILIES} />
         </div>
-        {/* dark card with four goal screens */}
-        <div className={`${base.card} ${base.dark} ${classes.goals}`}>
-          {GOAL_IMAGES.map((img, i) => (
-            <div key={img.src} className={classes[`goal${i + 1}`]}>
-              <Image
-                {...img}
-                alt={img.alt}
-                sizes="(max-width: 1280px) 20vw, 240px"
-              />
-            </div>
-          ))}
-        </div>
+        <Wide image={RESEARCH_IMAGE} />
+
+        <Text {...ONE_FEATURE} />
+        <Pair images={FEATURE_IMAGES} />
+
+        <Text {...OWNERS} />
+        <Pair images={OWNER_IMAGES} />
+
+        <Text {...HIDING} />
+        <Wide image={BANK_IMAGE} />
 
         <Text {...TESTING} />
-        {/* user flow, full width */}
+        {/* user flows, full width */}
         <div className={`${base.fullBleed} ${classes.flow}`}>
-          <Image {...FLOW_IMAGE} alt={FLOW_IMAGE.alt} sizes="180vw" />
+          <Image {...FLOW_IMAGE} alt={FLOW_IMAGE.alt} sizes="100vw" />
         </div>
 
-        <Text {...BUILDING} />
-        {/* dark card with six screens */}
-        <div className={`${base.card} ${base.dark} ${classes.build}`}>
-          {BUILD_IMAGES.map((img, i) => (
-            <div key={img.src} className={classes[`build${i + 1}`]}>
-              <Image
-                src={img.src}
-                alt={img.alt}
-                width={381}
-                height={813}
-                sizes="(max-width: 1280px) 15vw, 180px"
-              />
-            </div>
-          ))}
-        </div>
+        <Text {...AFTER} />
+        <Wide image={AFTER_IMAGE} />
 
+        {/* in Figma the outcome sits 56px under the last picture */}
         <div className={classes.outcome}>
           <Text {...OUTCOME} />
         </div>

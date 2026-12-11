@@ -33,6 +33,17 @@
   gap: 16px;
 }
 
+/* the text opens the case only on phones (see HomeItem.tsx) */
+.textLink {
+  color: inherit;
+}
+
+@media (min-width: 769px) {
+  .textLink {
+    pointer-events: none;
+  }
+}
+
 .title {
   font-size: 18px;
   line-height: 25px;

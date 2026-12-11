@@ -103,13 +103,13 @@ export const TOKENS_IMAGE = {
   alt: "Design tokens: value, primitive, semantic and component-specific tokens",
 };
 
-// six tiles: cards, styles, icons, date pickers, colour tokens, illustration
+// six tiles: account picker, styles, icons, date pickers, colour tokens, illustration
 // style (Figma 420:51677)
 export const COLLAGE_IMAGE = {
-  src: `${DIR}/collage.png`,
+  src: `${DIR}/collage.jpg`,
   width: 2362,
   height: 1150,
-  alt: "Parts of the system: cards, styles, icons, date pickers, colour tokens and illustration style",
+  alt: "Parts of the system: account picker, styles, icons, date pickers, colour tokens and illustration style",
 };
 
 // the style board: app screen, type scale, colours and icons

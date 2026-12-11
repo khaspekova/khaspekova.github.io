@@ -4,9 +4,9 @@
 import type { TextBlock } from "@/content/boucoup";
 
 export const INTRO = {
-  title: "Saving feature",
+  title: "Saving goals",
   description:
-    "is the Goals feature inside Boucoup. Teens save toward something they actually want, and parents can suggest goals, add money and follow the progress. I designed it end to end, from research to the shipped screens.",
+    "is how teens save in Boucoup. A teen picks something they want, a parent can suggest a goal or add money, and both watch it fill up. I designed it end to end, from the hypothesis to the changes we made after launch. 34% adoption in the first week. Retention from 70% to 76% in five months.",
 };
 
 export const ROLE: TextBlock = {
@@ -24,114 +24,119 @@ export const TEAM: TextBlock = {
 export const PROBLEM: TextBlock = {
   title: "The problem",
   lines: [
-    "After the MVP launch, research showed a gap. Teens had nowhere to put money aside for something specific, and parents had no way to teach them how. That hurt satisfaction, and it hurt the numbers.",
+    "After the MVP launch, families opened an account and didn't come back. The app gave them nothing to come back for: teens had no way to put money aside for something specific, and parents had no way to teach them how. My bet was simple: a reason to save would be a reason to come back. Before designing anything, my PM and I agreed how we'd know: task success and adoption first, retention after.",
   ],
 };
 
-export const RESEARCH: TextBlock = {
-  title: "Research",
+export const FAMILIES: TextBlock = {
+  title: "What families told us",
   lines: [
-    "I looked at competitors and talked to families. Most apps either felt built for adults or treated kids' savings as an afterthought. Kids responded to seeing their goal: a picture of the thing they wanted. Parents wanted to see what was going on and stay in control.",
+    "I looked at competitors and talked to families. Most apps either felt built for adults or treated teens' savings as an afterthought. Teens lit up when they could see their goal; parents wanted to see what was going on and keep a hand on it. Teens save for a picture, not a number.",
   ],
 };
 
-export const GOALS: TextBlock = {
-  title: "Goals",
+export const ONE_FEATURE: TextBlock = {
+  title: "One feature, not five",
   lines: [
-    "With our PM, I shaped one feature: Goals. A teen sets a target, and a parent can suggest one and follow the progress. Subgoals and rewards were tempting, so we wrote them down for later instead of shipping them now.",
+    "With our PM, I shaped one feature: Goals. Subgoals and rewards were tempting, but every extra rule was one more thing a teen had to understand. We wrote them down for later and shipped the simple version.",
+  ],
+};
+
+export const OWNERS: TextBlock = {
+  title: "One goal, two owners",
+  lines: [
+    'A parent can suggest a goal ("Mom set a saving goal for you") and add money, but the goal belongs to the teen. Both see the same progress, and the parent gets a notification when something moves.',
   ],
 };
 
 export const HIDING: TextBlock = {
   title: "Hiding the bank",
   lines: [
-    "The tricky part was the banking system underneath: every goal is its own account. I nested those accounts inside Goals, so the main screen stays clean and nobody has to think about account structures to save for a longboard.",
+    "Underneath, several bank accounts had to sit behind one simple feature. I nested them inside Goals, so the main screen stays clean and nobody has to think about account structures to save for a longboard.",
   ],
 };
 
 export const TESTING: TextBlock = {
   title: "Testing",
   lines: [
-    "I tested with nine parent-child pairs. Kids loved the goal pictures but kept losing track of their progress. So the pictures got bigger, and the way from the dashboard to a goal got shorter.",
+    "I tested with nine parent-child pairs. Teens loved the goal pictures but kept losing track of their progress. So the pictures got bigger, and the way from the dashboard to a goal got shorter.",
   ],
 };
 
-export const BUILDING: TextBlock = {
-  title: "Building it",
+export const AFTER: TextBlock = {
+  title: "After launch",
   lines: [
-    "Other parts of the product were changing at the same time, so the designs had to keep up. I added the components Goals needed to the design library and built them to be reused beyond it. Next time I'd run quick corridor tests earlier: it would have saved engineering time.",
+    "The data pointed to the next round: I reworked the dashboard structure and the goal cards. Next on the list are subgoals and light gamification, because our hardest user is still a teen.",
   ],
 };
 
-// lines starting with "- " are shown as a list
 export const OUTCOME: TextBlock = {
   title: "Outcome",
   lines: [
-    "Business Impact: Demo requests increased from 5 to 20 per week",
-    "",
-    "User Impact:",
-    "- User Engagement: 4% increase in app openings within the first month",
-    "- User Satisfaction: 97% positive feedback",
-    "- Performance: 3% error rate, with task completion times meeting benchmarks",
+    "In the first week, 34% of users started using Goals, and retention grew from 70% to 76% in five months. A reason to save turned out to be a reason to come back. Next time, I'd run quick corridor tests earlier; it would have saved engineering time. What worked was bringing engineers in from the start.",
   ],
 };
 
-const DIR = "/images/savings/v2";
+// Every picture is a Figma block exported whole (2x) with its card
+// background, so it only has to be shown at full width.
+const DIR = "/images/savings/v3";
 
-// four teen dashboards in phone frames (first card)
-export const HERO_PHONES = [
-  { src: `${DIR}/phone-1.png`, width: 761, height: 1625 },
-  { src: `${DIR}/phone-2.png`, width: 381, height: 813 },
-  { src: `${DIR}/phone-3.png`, width: 381, height: 813 },
-  { src: `${DIR}/phone-4.png`, width: 381, height: 813 },
-].map((p) => ({ ...p, alt: "Teen app: savings goals on the dashboard" }));
-
-export const PHONE_FRAME_DIR = `${DIR}/dev`;
-
-// research: one big screenshot and two crops of another
-export const RESEARCH_IMAGES = {
-  main: {
-    src: `${DIR}/research-1.png`,
-    width: 1866,
-    height: 972,
-    alt: "Competitor analysis table",
-  },
-  side: {
-    src: `${DIR}/research-2.png`,
-    width: 2258,
-    height: 736,
-    alt: "Research findings",
-  },
+// a whole-row card (1180px wide in Figma)
+export const HERO_IMAGE = {
+  src: `${DIR}/hero.jpg`,
+  width: 2360,
+  height: 1208,
+  alt: "Four teen app screens: a goal from Mom, goal details, a transfer and a reached goal",
 };
 
-// grey band: four research screenshots
-export const COMPARE_IMAGES = [
-  { src: `${DIR}/compare-1.png`, width: 3669, height: 3314 },
-  { src: `${DIR}/compare-2.png`, width: 2342, height: 1516 },
-  { src: `${DIR}/compare-3.png`, width: 1280, height: 772 },
-  { src: `${DIR}/compare-4.png`, width: 2334, height: 1452 },
-].map((p) => ({ ...p, alt: "Savings apps from other banks" }));
-
-export const GOAL_IMAGES = [
-  { src: `${DIR}/goal-1.png`, width: 1140, height: 2436 },
-  { src: `${DIR}/goal-2.png`, width: 1140, height: 2436 },
-  { src: `${DIR}/goal-3.png`, width: 1140, height: 2440 },
-  { src: `${DIR}/goal-4.png`, width: 380, height: 812 },
-].map((p) => ({ ...p, alt: "Goals screens in the teen app" }));
-
-export const FLOW_IMAGE = {
-  src: `${DIR}/flow.png`,
-  width: 4096,
-  height: 1823,
-  alt: "Goals user flow",
+export const RESEARCH_IMAGE = {
+  src: `${DIR}/research.jpg`,
+  width: 2360,
+  height: 1294,
+  alt: "Research: competitive analysis, interview questions, feature brief and a teen persona",
 };
 
-// building it: six screens in a row
-export const BUILD_IMAGES = [
-  { src: `${DIR}/build-1.png`, alt: "Create a new goal" },
-  { src: `${DIR}/build-2.png`, alt: "Goal confirmation" },
-  { src: `${DIR}/build-3.png`, alt: "Past goal details" },
-  { src: `${DIR}/build-4.png`, alt: "Active goals list" },
-  { src: `${DIR}/build-5.png`, alt: "Goal details, empty" },
-  { src: `${DIR}/build-6.png`, alt: "Goal details with some money" },
+// two 580 x 640 cards side by side
+export const FEATURE_IMAGES = [
+  {
+    src: `${DIR}/feature-states.jpg`,
+    alt: "Saving Goals card states for parent and kid: loading, default, in progress, notification",
+  },
+  {
+    src: `${DIR}/feature-cards.jpg`,
+    alt: "Goal cards: not started, in progress and reached",
+  },
 ];
+
+export const OWNER_IMAGES = [
+  {
+    src: `${DIR}/owners-list.jpg`,
+    alt: "Parent app: the child's active goals",
+  },
+  {
+    src: `${DIR}/owners-reached.jpg`,
+    alt: "Parent app: Allison reached her New Longboard goal",
+  },
+];
+
+export const BANK_IMAGE = {
+  src: `${DIR}/bank.jpg`,
+  width: 2360,
+  height: 1208,
+  alt: "Saving goals inside the account screens",
+};
+
+// full width (1278 x 781 in Figma)
+export const FLOW_IMAGE = {
+  src: `${DIR}/flow.jpg`,
+  width: 2556,
+  height: 1562,
+  alt: "Goals user flows: parent request, child flow and goal set-up",
+};
+
+export const AFTER_IMAGE = {
+  src: `${DIR}/after.jpg`,
+  width: 2360,
+  height: 1486,
+  alt: "Reworked screens: create a goal, review, past goal, active goals and goal details",
+};

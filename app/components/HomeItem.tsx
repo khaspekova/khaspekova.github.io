@@ -16,6 +16,28 @@ import PalettePuzzle from "@/components/PalettePuzzle";
 const SUB_SCRAMBLE_MS = 400;
 const SUB_LETTER_MS = 25;
 
+// title and description; on phones they open the case too (like the
+// picture). On desktop the link is switched off in CSS, and it is kept out
+// of the tab order because the picture is already a link to the same page
+function TextTop({
+  href,
+  children,
+}: {
+  href?: string;
+  children: React.ReactNode;
+}) {
+  if (!href) return <div className={classes.textTop}>{children}</div>;
+  return (
+    <Link
+      href={href}
+      className={`${classes.textTop} ${classes.textLink}`}
+      tabIndex={-1}
+    >
+      {children}
+    </Link>
+  );
+}
+
 interface HomeItemProps extends HomeSection {
   num: number;
 }
@@ -128,7 +150,7 @@ export default function HomeItem({
         </p>
 
         <div className={classes.text}>
-          <div className={classes.textTop}>
+          <TextTop href={href}>
             <h2 className={classes.title}>
               <ScrambleText
                 text={title}
@@ -145,7 +167,7 @@ export default function HomeItem({
               </span>
             </h2>
             <p className={classes.description}>{description}</p>
-          </div>
+          </TextTop>
 
           {externalUrl && (
             <div className={classes.live}>
