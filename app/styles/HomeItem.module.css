@@ -115,20 +115,18 @@
   object-fit: cover;
 }
 
-/* video on the middle phone's screen (Figma 400:36712, three phones). The
-   phone in the picture has a thin black frame; the recording has its own,
-   thicker one, so the video is scaled to the screen width (its screen is
-   498×1080 of 540×1120) and its frame is cut off, leaving only the screen:
-   x 332, y 40.5, 207.5×438.5 in the 880×570 card, ~26px corners. */
+/* video on the middle phone's screen (Figma 400:36712, three phones).
+   The screen is 206 x 437.5 at x 332.5, y 41 in the 880 x 570 card; the
+   recording (no phone frame of its own) fills it and is cut to the
+   screen's rounded corners, ~26px */
 .image video.phoneVideo {
   position: absolute;
-  top: 5.014%;
-  left: 36.78%;
-  height: 81.87%;
-  width: auto;
-  aspect-ratio: 540 / 1120;
+  left: 37.784%;
+  top: 7.193%;
+  width: 23.409%;
+  height: 76.754%;
   object-fit: cover;
-  clip-path: inset(2.554% 4.074% 3.488% 3.704% round 11.8% / 5.7%);
+  border-radius: 12.62% / 5.94%;
   /* grey like the rest of the picture (the phone under it is grey, so this
      looks the same as the luminosity blend in Figma); on hover the
      video gets its colours back (the other phones get theirs from a hover
