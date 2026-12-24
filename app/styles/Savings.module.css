@@ -12,14 +12,6 @@
   color: var(--gray-main);
 }
 
-/* the user flows: one whole picture (1278 x 781), stretched to the window */
-.flow img {
-  position: static;
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 /* in Figma the outcome is 56px under the last picture */
 .outcome {
   margin-top: 56px !important;

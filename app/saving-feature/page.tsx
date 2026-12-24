@@ -7,27 +7,21 @@ import CaseNav from "@/components/CaseNav";
 import ScrambleText from "@/components/UI/ScrambleText";
 import type { TextBlock } from "@/content/boucoup";
 import {
-  AFTER,
-  AFTER_IMAGE,
+  ABOUT,
   BANK_IMAGE,
-  FAMILIES,
   FEATURE_IMAGES,
-  FLOW_IMAGE,
   HERO_IMAGE,
   HIDING,
   INTRO,
-  ONE_FEATURE,
   OUTCOME,
   OWNER_IMAGES,
   OWNERS,
-  PROBLEM,
-  RESEARCH_IMAGE,
+  PICTURE,
   ROLE,
   TEAM,
-  TESTING,
 } from "@/content/savings";
 
-// Saving feature case page (Figma node 104:5228). Same layout as Boucoup:
+// Saving feature case page (a shorter cut of Figma node 104:5228). Same layout as Boucoup:
 // 580px text blocks, 1180px pictures (one per row or two side by side).
 
 function Text({ title, lines }: TextBlock) {
@@ -106,13 +100,11 @@ export default function SavingPage() {
 
         <Wide image={HERO_IMAGE} priority />
 
+        {/* what it is about, then the three highlights */}
         <div className={base.textGroup}>
-          <Text {...PROBLEM} />
-          <Text {...FAMILIES} />
+          <Text {...ABOUT} />
+          <Text {...PICTURE} />
         </div>
-        <Wide image={RESEARCH_IMAGE} />
-
-        <Text {...ONE_FEATURE} />
         <Pair images={FEATURE_IMAGES} />
 
         <Text {...OWNERS} />
@@ -120,15 +112,6 @@ export default function SavingPage() {
 
         <Text {...HIDING} />
         <Wide image={BANK_IMAGE} />
-
-        <Text {...TESTING} />
-        {/* user flows, full width */}
-        <div className={`${base.fullBleed} ${classes.flow}`}>
-          <Image {...FLOW_IMAGE} alt={FLOW_IMAGE.alt} sizes="100vw" />
-        </div>
-
-        <Text {...AFTER} />
-        <Wide image={AFTER_IMAGE} />
 
         {/* in Figma the outcome sits 56px under the last picture */}
         <div className={classes.outcome}>

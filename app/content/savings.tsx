@@ -1,4 +1,4 @@
-// Saving feature case page texts (Figma node 104:5228, 2026 redesign).
+// Saving feature case page texts (a shorter cut of Figma node 104:5228).
 // A text block is a grey mono heading and lines of body text.
 
 import type { TextBlock } from "@/content/boucoup";
@@ -6,7 +6,7 @@ import type { TextBlock } from "@/content/boucoup";
 export const INTRO = {
   title: "Saving goals",
   description:
-    "is how teens save in Boucoup. A teen picks something they want, a parent can suggest a goal or add money, and both watch it fill up. I designed it end to end, from the hypothesis to the changes we made after launch. 34% adoption in the first week. Retention from 70% to 76% in five months.",
+    "is how teens save in Boucoup. A teen picks something they want, a parent can suggest a goal or add money, and both watch it fill up. I designed it end to end, from the hypothesis to the changes we made after launch.",
 };
 
 export const ROLE: TextBlock = {
@@ -21,59 +21,38 @@ export const TEAM: TextBlock = {
   lines: ["Product Manager, Engineering team, UX Copywriter"],
 };
 
-export const PROBLEM: TextBlock = {
-  title: "The problem",
+export const ABOUT: TextBlock = {
+  title: "About the project",
   lines: [
-    "After the MVP launch, families opened an account and didn't come back. The app gave them nothing to come back for: teens had no way to put money aside for something specific, and parents had no way to teach them how. My bet was simple: a reason to save would be a reason to come back. Before designing anything, my PM and I agreed how we'd know: task success and adoption first, retention after.",
+    "After the MVP launch, families opened an account and didn't come back. Teens had no way to put money aside for something specific, and parents had no way to teach them how. My bet was simple: a reason to save would be a reason to come back.",
   ],
 };
 
-export const FAMILIES: TextBlock = {
-  title: "What families told us",
+export const PICTURE: TextBlock = {
+  title: "A picture, not a number",
   lines: [
-    "I looked at competitors and talked to families. Most apps either felt built for adults or treated teens' savings as an afterthought. Teens lit up when they could see their goal; parents wanted to see what was going on and keep a hand on it. Teens save for a picture, not a number.",
-  ],
-};
-
-export const ONE_FEATURE: TextBlock = {
-  title: "One feature, not five",
-  lines: [
-    "With our PM, I shaped one feature: Goals. Subgoals and rewards were tempting, but every extra rule was one more thing a teen had to understand. We wrote them down for later and shipped the simple version.",
+    "Teens lit up when they could see their goal, so every goal starts with a picture. After testing with nine parent-child pairs, I made the pictures bigger and the way from the dashboard to a goal shorter.",
   ],
 };
 
 export const OWNERS: TextBlock = {
   title: "One goal, two owners",
   lines: [
-    'A parent can suggest a goal ("Mom set a saving goal for you") and add money, but the goal belongs to the teen. Both see the same progress, and the parent gets a notification when something moves.',
+    "A parent can suggest a goal and add money, but the goal belongs to the teen. Both see the same progress, and the parent gets a notification when something moves.",
   ],
 };
 
 export const HIDING: TextBlock = {
   title: "Hiding the bank",
   lines: [
-    "Underneath, several bank accounts had to sit behind one simple feature. I nested them inside Goals, so the main screen stays clean and nobody has to think about account structures to save for a longboard.",
-  ],
-};
-
-export const TESTING: TextBlock = {
-  title: "Testing",
-  lines: [
-    "I tested with nine parent-child pairs. Teens loved the goal pictures but kept losing track of their progress. So the pictures got bigger, and the way from the dashboard to a goal got shorter.",
-  ],
-};
-
-export const AFTER: TextBlock = {
-  title: "After launch",
-  lines: [
-    "The data pointed to the next round: I reworked the dashboard structure and the goal cards. Next on the list are subgoals and light gamification, because our hardest user is still a teen.",
+    "Several bank accounts had to sit behind one simple feature. I nested them inside Goals, so nobody has to think about account structures to save for a longboard.",
   ],
 };
 
 export const OUTCOME: TextBlock = {
   title: "Outcome",
   lines: [
-    "In the first week, 34% of users started using Goals, and retention grew from 70% to 76% in five months. A reason to save turned out to be a reason to come back. Next time, I'd run quick corridor tests earlier; it would have saved engineering time. What worked was bringing engineers in from the start.",
+    "In the first week, 34% of users started using Goals, and retention grew from 70% to 76% in five months. A reason to save turned out to be a reason to come back.",
   ],
 };
 
@@ -87,13 +66,6 @@ export const HERO_IMAGE = {
   width: 2360,
   height: 1208,
   alt: "Four teen app screens: a goal from Mom, goal details, a transfer and a reached goal",
-};
-
-export const RESEARCH_IMAGE = {
-  src: `${DIR}/research.jpg`,
-  width: 2360,
-  height: 1294,
-  alt: "Research: competitive analysis, interview questions, feature brief and a teen persona",
 };
 
 // two 580 x 640 cards side by side
@@ -124,19 +96,4 @@ export const BANK_IMAGE = {
   width: 2360,
   height: 1208,
   alt: "Saving goals inside the account screens",
-};
-
-// full width (1278 x 781 in Figma)
-export const FLOW_IMAGE = {
-  src: `${DIR}/flow.jpg`,
-  width: 2556,
-  height: 1562,
-  alt: "Goals user flows: parent request, child flow and goal set-up",
-};
-
-export const AFTER_IMAGE = {
-  src: `${DIR}/after.jpg`,
-  width: 2360,
-  height: 1486,
-  alt: "Reworked screens: create a goal, review, past goal, active goals and goal details",
 };
