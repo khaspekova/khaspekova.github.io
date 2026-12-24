@@ -120,7 +120,7 @@ export const SIGNING_UP: RichTextBlock = {
 export const OUTCOME: RichTextBlock = {
   title: "Outcome",
   lines: [
-    "In the first nine months, seven credit unions signed on and company revenue grew 32%. Weekly demo requests went from 5 to 20, about 87 in total. Engagement rose 20%, and in 2025 Boucoup won the Innovations in Digital Award from CreditUnions.com.",
+    "In the first nine months, seven credit unions signed on and company revenue grew 32%. In 2025 Boucoup won the Innovations in Digital Award from CreditUnions.com.",
     "",
     "Next time, I'd test with members of a pilot credit union earlier. Every client's infrastructure has its quirks, and some edge cases only showed up after launch.",
   ],
